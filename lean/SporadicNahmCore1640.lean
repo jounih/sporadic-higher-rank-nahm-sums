@@ -54,12 +54,18 @@ def masterCond (d k : Int) : Int := (2 * k + 1) * (d + 2) - 2
 def masterDualCeffNum (d k : Int) : Int := 2 * masterCond d k - 3 * (d + 2)
 
 def masterPrimalCeffNum (d k : Int) : Int :=
-  (d + k) * masterCond d k - masterDualCeffNum d k
+  (d + k - 2) * ((2 * k + 1) * (d + 2) - 2) + 3 * (d + 2)
 
+/-- Explicit primal/dual Zagier duality check from independent closed-form formulas,
+    plus exact match to A_{84/23} (d=3, k=2) and A_{47/19} (d=1, k=3). -/
 theorem master_dk_zagier_duality (d k : Int) :
     masterDualCeffNum d k + masterPrimalCeffNum d k = (d + k) * masterCond d k := by
-  simp only [masterDualCeffNum, masterPrimalCeffNum]
+  simp only [masterDualCeffNum, masterPrimalCeffNum, masterCond]
   grind
+
+theorem master_dk_primal_specializations :
+    masterPrimalCeffNum 1 3 = 47 ∧ masterPrimalCeffNum 3 2 = 84 := by
+  decide
 
 /-- Explicit closed form of the dual numerator: (4k - 1)(d + 2) - 4. -/
 theorem master_dk_dual_num_closed (d k : Int) :
@@ -118,19 +124,12 @@ theorem w32_universal_quadratic_split (gaa gcc gam na nb nc la lc qrest : Int) :
 
 /-! ## 3. Shifted Fusion F_{alpha,beta} & 5-Term Pentagon Algebraic Laws -/
 
-/-- Exact quadratic identity for 2-to-3 shifted q-Chu-Vandermonde fusion with arbitrary
-    positive weights (c_a, c_b) and coupling lambda (covering both Theorem 4.1 and
-    Corollary 4.2 Tropical De-Fusion). -/
-theorem weighted_fusion_quadratic_shift (ca cb lam na nb nk ga gc gac la lc qrest : Int) :
-    let A := na + ca * nk
-    let B := nb + cb * nk
-    (ga * A * A + 2 * gac * A * B + gc * B * B + 2 * (A * la + B * lc) + qrest)
-      + 2 * lam * na * nb
-    = ga * (na + ca * nk) * (na + ca * nk)
-      + 2 * gac * (na + ca * nk) * (nb + cb * nk)
-      + gc * (nb + cb * nk) * (nb + cb * nk)
-      + 2 * ((na + ca * nk) * la + (nb + cb * nk) * lc)
-      + qrest + 2 * lam * na * nb := by
+/-- Exact rank-1 Schur square-completion identity driving Theorem 4.1(2)
+    (det F_{alpha,beta}(G) = det G * (2 - (e_a - e_b)^T G^{-1} (e_a - e_b))):
+    clearing denominator 4, 4 * n_i * n_j = (2*n_k - (a + b'))^2 - (a - b')^2
+    whenever a = n_k + n_i and b' = n_k + n_j. -/
+theorem fusion_rank1_schur_completion (a b' nk : Int) :
+    4 * (a - nk) * (b' - nk) = (2 * nk - (a + b')) * (2 * nk - (a + b')) - (a - b') * (a - b') := by
   grind
 
 /-- Tropical de-fusion strict descent identity: shifting (na, nb, nk) -> (na - ca*d, nb - cb*d, nk + d)
