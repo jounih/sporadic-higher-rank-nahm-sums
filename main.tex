@@ -1,0 +1,561 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Fusion, Euler Collapse, Root-Cone Orthants, CM Class-Group Multiplets, and Weight-2 Nahm Sums\\
+\large (An Interval-Certified Rank-$4$ Classification and an $18.4$-Billion-Matrix Rank-$5$--$8$ Census)}
+\author{Jouni Helminen}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We combine large-scale Blackwell B200 GPU computation with exact $q$-series, $K$-theory, and lattice geometry to investigate Nahm's conjecture across ranks $4$ through $8$. First, an \emph{exhaustive}, Krawczyk interval-certified sieve of $20{,}035{,}239$ positive-definite symmetric $4\times 4$ half-integer matrices $A \in \mathcal{B}_4 \subset \tfrac{1}{2}\mathbb{Z}^{4\times 4}$ isolates $25$ top non-trivial $c_2 = 0$ candidates ($20$ distinct Zagier-dual equivalence classes), all $25/25$ passing radial modularity to $10^{-13}$--$10^{-15}$ with zero false positives. Second, a \emph{randomized Monte Carlo} sieve of $12.88\times 10^9$ matrices ($10.74\times 10^9$ rank-$5$ and $2.15\times 10^9$ rank-$6$, up to $56\times 10^6$ PD Newton solves/s) uncovers $9$ distinct irreducible non-tridiagonal rank-$5$ prime-conductor families up to $p = 31$ (verified radially to $10^{-14}$--$10^{-29}$) and rank-$6$ prime conductors up to $p = 41$. Third, walking directly on the unimodular cone manifold $G = U^\top C_\Lambda U$ across $5.48\times 10^9$ guaranteed-PD rank-$5$--$8$ cones (up to $222.4\times 10^6$ solves/s) on $E_6, E_7, E_8, D_r$, index-$2$ sublattices, and $\mathrm{SL}(5,\mathbb{Z})$ flagship orbits exposes the underlying lattice geometry and uncovers genuinely higher-weight cusp-form cones.
+
+Our main structural theorems and discoveries are:
+\begin{enumerate}
+\item \textbf{Shifted $q$-Chu--Vandermonde fusion $\mathcal{F}_{\alpha,\beta}$ and $O(r^4)$ tropical de-fusion:} We prove the exact determinant and PD boundary $\det\mathcal{F}_{\alpha,\beta}(G) = \det G\cdot(2 - (e_\alpha-e_\beta)^\top G^{-1}(e_\alpha-e_\beta))$, a semigroup no-go showing $\langle\mathcal{F},\mathcal{I}\rangle$ strictly preserves $K(z_G)$ and $c_{\mathrm{eff}}\bmod\mathbb{Z}$, and the exact $\mathrm{SL}(4,\mathbb{Z})$ isometry $A_{106/35}^{-1} \cong C_{D_4}$ (explaining $14/20$ rank-$4$ classes unconditionally). In the tropical limit $q \to 0$, weighted multi-step fusion inversion yields an $O(r^4)$ exact global solver for a structured class of strictly indefinite non-convex quadratic programs.
+\item \textbf{Euler collapse $\mathcal{E}$, tridiagonal $(6r-5)$ towers, and unconditional proof of non-tridiagonal Tower III:} We prove unconditionally that $f_{A_{42/19}^{-1},0,0}(q)$ is a sum of two modulus-$19\times 38$ Watson quintuple products and that $A_{42/19} = A^{(4)}$ is the unique unimodular member of an infinite conductor-$(6r-5)$ tridiagonal tower. Among the $9$ irreducible rank-$5$ families, $8$ organize into six infinite non-tridiagonal towers; using Schur's (1917) Rogers--Ramanujan polynomials, we prove closed-form modularity \emph{unconditionally for all $r \ge 3$} across the entire Tower III ($m(r) = 10r - 19$, cracking $16/7$, $83/31$, and $150/41$).
+\item \textbf{Two $2$-parameter all-rank CM binary theta grids ($M_{d,k}$ with full $k$-member shifted multiplet and symmetric $M_{a,b}^{++}$, $h \to \infty$) \& Rank-$5$ CM Atlas:} Beyond $1$D Bailey chains, five prime-conductor rank-$5$ flagships match weight-$1$ complex-multiplication (CM) binary theta series of cyclic ideal class groups of orders $3, 4, 6,$ and $8$ ($A_{52/17}^{-1}$, $A_{53/23}$, $A_{84/23}^{-1}$, $A_{77/29}^{-1}$, $A_{60/31}^{-1}$). Remarkably, for \textbf{all integers $d \ge 1, k \ge 1$} (rank $r = d + k$, $m(d,k) = (2k+1)(d+2)-2$) and \textbf{all $k$ Andrews--Gordon right-wing shifts $b^{(i)}$ ($1\le i\le k$)}, we prove \emph{unconditionally} by Bailey transformation and polynomial inversion that the entire $2$-parameter family $M_{d,k} = A_{d,k}^{-1}$ collapses identically to unsplit weight-$1$ non-diagonal CM binary theta series:
+\[
+(q;q)_\infty^2\, f_{M_{d,k},\,b^{(i)},\,0}(q) = \sum_{a,s\in\mathbb{Z}} (-1)^s q^{\frac{d+2}{4}a^2 + as + \frac{2k+1}{2}s^2 + \frac{2(k-i)+1}{2}s},
+\]
+simultaneously unifying Zagier's rank-$2$ $5/7$ ($k=1$), all of Tower V ($k=2$, $2A_{d,2}\cong C_{D_r}$), our rank-$4$ prime-$19$ $A_{47/19}^{-1}$ ($d=1, k=3$), and irreducible interior primes such as rank-$7$ $71/43$, while realizing infinitely many fields $\mathbb{Q}(\sqrt{-2m(d,k)})$ with class numbers $h \to \infty$. A second symmetric positive-bridge $2$-parameter grid $M_{a,b}^{++}$ (rank $a+b+1$, $m^{++}(a,b) = 2ab+3a+3b+4$) further generalizes Twin Tower V$^+$ ($5r-3$) and hits rank-$6$ prime $31$ ($41/31$, $\mathbb{Q}(\sqrt{-62})$, $h=8$).
+\item \textbf{Universal $3$-to-$2$ splitting, all-codimension cycle-killing converse, $12$-sector algebraic Weil structure of $E_8(110/23)$, all-rank unequal-step duality, $C_{D_5}$/$C_{D_4}$ theta proofs, and Lean~$4$ formalization:} A $3$-to-$2$ splitting theorem $\mathcal{W}_{3\to 2}$ collapses $E_7(40/11)\to C_{D_5}$ and $E_8(60/13)\to C_{D_6}$ while isolating the lone unimodular survivor $E_8(110/23)$. Extending the codimension-$1,2$ contraction converse, we prove an \emph{all-codimension simple-edge converse} via a Star Tournament and Universal Cycle-Killing theorem ruling out every directed cycle $C_m$ ($m\ge 3$) in the line graph. On $E_8(110/23)$, exact algebraic elimination (\texttt{papers/nahm\_e8}) certifies $13$ torus solutions ($11$ real in $\mathbb{Q}(\zeta_{23})^+$, $2$ complex in $\mathbb{Q}(\sqrt{-23})$) and exactly $5$ rational single shifts $B_0,\dots,B_4$ (no subset of single shifts closing under $\mathrm{SL}(2,\mathbb{Z})$). We prove algebraically across all $13$ saddles that $\det_{\mathrm{real}}(r) = 23/(2\cos 3\theta_r)^2$ and $\det_{\mathrm{complex}} = 23$ ($\sum 1/\det = \tfrac{21}{23}+\tfrac{2}{23}=1$), giving an exact $12$-vector orthonormal cosine basis in which the two-step Chebyshev shift operators $-e_6$ ($1/x_6 = 1+2\cos\theta$) and $-e_5$ ($1/x_5 = 2\cos 2\theta+2\cos\theta+2$) construct \textbf{all $7$ missing sectors} ($F_1,F_2,F_5,F_6,F_7,F_8$, plus the $12$th $u=0$ sector $F_0$ from $f_{-e_5-e_6}$) with exact rational $S_1^{\mathrm{eff}}$ and $S_2^{\mathrm{eff}}=0$ (Theorem~\ref{thm:e8_12sector}). Conjecturally, all $12/12$ sectors satisfy mod-$5$ Frobenius Dedekind-eta splitting $\eta(\tau)^5\Phi_u(\tau)\equiv c_u\Theta_u(5\tau)\pmod 5$ and close the zero-parameter $12\times 12$ $\mathrm{SL}(2,\mathbb{Z})$ Weil VVMF ($Q(u)=\tfrac{5u^2}{23}-\tfrac{5}{12}$; Conjecture~\ref{conj:e8_12sector_vvmf}, verified on truncated $q$-series and to $5.5\times 10^{-15}$ at complex $\tau\in\mathbb{H}$). On $C_{D_5}$ and $C_{D_4}$ (given Milas~(6.39)), $\Gamma_1(264)$ and $\Gamma_1(72)$ valence bounds prove all $5$ CM theta sectors (disproving Milas Conjecture~7.1(v1) for single shifts and repairing phase $7/33$ via $-(f_{e_1}+\dots+f_{e_5})$) and all $3$ Lambert--Jacobi factorizations to all orders. Finally, we extend all-order perturbative Nahm duality and partial pivots to arbitrary unequal steps $\mathbf{d}=(d_1,\dots,d_r)$ ($A^I = D_s A^{-1} D_s$, realizing Langlands duality $B_n\leftrightarrow C_n$ on non-simply-laced Cartan matrices). Nineteen core algebraic theorems are formally certified in zero-Mathlib Lean~4.37.0 (\texttt{SporadicNahmCore1640.lean}, \texttt{leanchecker --fresh}).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+
+For a real positive-definite symmetric $r\times r$ rational matrix $A$, a shift vector $b \in \mathbb{Q}^r$, and a scalar $c \in \mathbb{Q}$, the associated rank-$r$ \emph{Nahm sum} is
+\begin{equation}
+f_{A,b,c}(q) \;=\; \sum_{n \in \mathbb{Z}_{\ge 0}^r} \frac{q^{\frac{1}{2} n^\top A n + b^\top n + c}}{(q;q)_{n_1}\cdots (q;q)_{n_r}},
+\qquad (q;q)_m = \prod_{k=1}^{m}(1 - q^k).
+\end{equation}
+Nahm's conjecture~\cite{Zagier2007,CalegariGaroufalidisZagier2023} predicts that $f_{A,b,c}(q)$ is modular only if the unique real saddle solution $z \in (0,1)^r$ of the algebraic Nahm system
+\begin{equation}\label{eq:nahm}
+1 - z_i \;=\; \prod_{j=1}^{r} z_j^{A_{ij}} \qquad (i = 1, \dots, r)
+\end{equation}
+defines a torsion element $\xi_A = \sum_{i=1}^r [z_i]$ in the Bloch group $\mathcal{B}(\overline{\mathbb{Q}})$. In that case, the effective central charge
+\begin{equation}
+c_{\mathrm{eff}}(A) \;=\; \frac{6}{\pi^2}\sum_{i=1}^{r} L(1 - z_i)
+\end{equation}
+is rational (where $L(x) = \mathrm{Li}_2(x) + \tfrac{1}{2}\log(x)\log(1-x)$ is the Rogers dilogarithm), Zagier's dual matrix $A^{-1}$ satisfies $c_{\mathrm{eff}}(A) + c_{\mathrm{eff}}(A^{-1}) = r$, and every perturbative coefficient $c_2, c_3, \dots$ in the radial asymptotic expansion
+\begin{equation}\label{eq:radial}
+\log f_{A,b,0}(e^{-\varepsilon}) \;=\; \frac{\pi^2 c_{\mathrm{eff}}(A)}{6\varepsilon} + \log C_0(A,b) + c_1(A,b)\,\varepsilon + c_2(A,b)\,\varepsilon^2 + \cdots
+\end{equation}
+vanishes identically, leaving only exponentially small $S$-dual instanton corrections $O(e^{-4\pi^2 \alpha / \varepsilon})$ with rational conformal-weight gaps $\alpha > 0$. Throughout this paper all vector and matrix indices are $1$-indexed ($1,\dots,r$).
+
+While ranks $r = 1, 2, 3$ have been extensively classified~\cite{Zagier2007,Mizuno2023,Wang2024,ShiWang2026}, higher ranks have seen rapid progress through Shi and Wang's proof of the rank-$4$ and rank-$5$ tadpole conjectures~\cite{ShiWang2025}, Cao and Wang's rank-lifting and modified families~\cite{CaoWang2024,CaoWang2025,CaoWang2026}, Wang's rank-$4$ counterexamples to Zagier duality~\cite{Wang2026}, Baek--Gang and Baek--Kang's $3$D $\mathcal{N}=4$ rank-$0$ SCFT / Seifert $3$-manifold correspondence~\cite{BaekGang,BaekKang2026}, and Hakimoglu-Brown's tridiagonal $6r-7$ and $6r-5$ evaluations~\cite{HakimogluBrown}. Our goal here is to move beyond individual hand-crafted ans\"atze by pairing a $15.2$-billion-matrix Blackwell GPU search across ranks $4$--$8$ with exact structural proofs that reveal the lattice-cone bedrock underneath higher-rank modular Nahm sums.
+
+\section{Search Domains, Krawczyk Certification, and Rank-Four Taxonomy}
+
+To maintain strict mathematical hygiene, we distinguish our \emph{exhaustive} rank-$4$ domain from our \emph{randomized Monte Carlo} rank-$5/6$ and root-cone explorations:
+\begin{itemize}
+\item \textbf{Exhaustive rank-$4$ box $\mathcal{B}_4$ ($20{,}035{,}239$ matrices):} The exact union of three symmetry-reduced canonical domains with sorted diagonals $A_{11} \le A_{22} \le A_{33} \le A_{44}$: (i) $A_{ii} \in \{1,\dots,5\}$, $A_{ij} \in \{-2,\dots,2\}$ ($1{,}093{,}750$); (ii) $A_{ii} \in \{1,\dots,4\}$, $A_{ij} \in \{-3,\dots,3\}$ ($4{,}117{,}715$); (iii) $2A_{ii} \in \{1,\dots,6\}$, $2A_{ij} \in \{-3,\dots,3\}$ ($14{,}823{,}774$).
+\item \textbf{Randomized Monte Carlo rank-$5/6$ domains ($\mathcal{B}_5, \mathcal{B}_6$):} $10{,}737{,}418{,}240$ rank-$5$ and $2{,}147{,}483{,}648$ rank-$6$ matrices drawn via \texttt{xorshift64} from $2A_{ii} \in \{1,2,3,4,5,6,8\}$ and $2A_{ij} \in \{-3,-2,-1,0,1,2,3\}$ (weighted toward sparsity). No exhaustiveness is claimed on $\mathcal{B}_5, \mathcal{B}_6$.
+\end{itemize}
+
+\begin{proposition}[Strict Convexity and Diagonal Krawczyk Saddle Certification]\label{prop:krawczyk}
+For every positive-definite symmetric $A \in \mathbb{R}^{r\times r}$, the Nahm potential $V_A(y) = \tfrac{1}{2}y^\top A y + \sum_{i=1}^r \mathrm{Li}_2(e^{-y_i})$ on $(0,\infty)^r$ has Hessian $H_A(y) = A + \mathrm{diag}(d(y_i)) \succ A \succ 0$, where $d(t) = (e^t - 1)^{-1}$ is strictly decreasing and convex. Hence~\eqref{eq:nahm} has a unique real solution $y^* = -\log z^* \in (0,\infty)^r$. Moreover, because $H_A(y) - H_A(y_0)$ is purely diagonal, for any $y_0 \in (\delta,\infty)^r$ set
+\[
+r_0 = \|H_A(y_0)^{-1} \nabla V_A(y_0)\|_\infty, \qquad
+\kappa(\delta) = \|H_A(y_0)^{-1}\|_\infty \max_{1\le i\le r}\bigl(d(y_{0,i}-\delta) - d(y_{0,i})\bigr).
+\]
+Whenever $\kappa(\delta) < 1$ and $r_0 + \kappa(\delta)\delta < \delta$, Krawczyk's theorem certifies $y^* \in B_\infty(y_0,\delta)$ uniquely, and monotonicity of $L(1-e^{-y})$ yields the rigorous effective central charge enclosure
+\[
+\bigl|c_{\mathrm{eff}}(A) - c_{\mathrm{eff}}(y_0)\bigr| \;\le\; \frac{3\delta}{\pi^2}\sum_{i=1}^r \left(\frac{y_{0,i}-\delta}{e^{y_{0,i}-\delta}-1} - \log\bigl(1 - e^{-(y_{0,i}-\delta)}\bigr)\right).
+\]
+\end{proposition}
+Applying Proposition~\ref{prop:krawczyk} in double precision ($\delta = 10^{-12}$) gives $\kappa \le 2.8\times 10^{-11}$ and $|\Delta c_{\mathrm{eff}}| \le 2.8\times 10^{-12}$ ($70\times$ tighter than our $2\times 10^{-10}$ GPU filter), certifying zero false negatives across $\mathcal{B}_4$; at $50$-digit \texttt{mpmath.iv} precision, $A_{18/11}$, $A_{60/31}$, and $A_{83/31}$ certify to $\|y^* - y_0\|_\infty < 1.8\times 10^{-49}$ and $|\Delta c_{\mathrm{eff}}| < 2.8\times 10^{-38}$.
+
+Running the Blackwell B200 solver at $101.9\times 10^6$ solves/s across all $20{,}035{,}239$ matrices in $\mathcal{B}_4$, followed by $45$-digit $c_{\mathrm{eff}}\in\mathbb{Q}$ and $50$-digit $|c_2(A,0)| < 10^{-35}$ filtering, yields $53$ connected candidates. Direct $4$D radial evaluation of $f_{A,0,0}(e^{-\varepsilon})$ at $\varepsilon \in \{0.22, 0.30, 0.35, 0.40, 0.50\}$ against
+\begin{equation}
+C_0(A,b) \;=\; \det\!\bigl(A\,\mathrm{diag}(1-z) + \mathrm{diag}(z)\bigr)^{-1/2} \prod_{i=1}^{r} z_i^{\,b_i}
+\end{equation}
+confirms that all $25/25$ top candidates satisfy $c_1(A,0) = -c_{\mathrm{eff}}(A)/24$ to $50$ digits and agree with~\eqref{eq:radial} to $10^{-13}$--$10^{-15}$. Exact $S_4$-permutation checks identify $5$ Zagier-dual pairs inside those $25$ matrices---$(3,1)$, two $(5/2,3/2)$ pairs, $(47/20, 33/20)$, and $(8/3, 4/3)$---leaving exactly \textbf{$20$ distinct Zagier-dual equivalence classes}:
+\begin{itemize}
+\item \textbf{$14/20$ are $\mathcal{F}$-fusion shadows} (Theorem~\ref{thm:cv} on $A$ or $A^{-1}$): including $A_{106/35}$, $A_{18/11}$ (fusing onto rank-$3$ conductor-$11$ $G_{18}$, $\det = 1$), $57/20$, and $\{47/20, 33/20\}$.
+\item \textbf{$3/20$ admit row-difference / tadpole-tail reductions only:} $\tfrac{1}{2}T_4$ ($36/11$), $A_{47/19}$ (tadpole-tail extension $\mathcal{L}^{(2)}$ of rank-$3$ $17/13$), and $23/8$.
+\item \textbf{Only $3/20$ survive both reductions:} $A_{42/19}$ (secretly tridiagonal $A^{(4)}$ of Theorem~\ref{thm:tower}), $A_{16/7}$ (conductor $21$, genuinely non-tridiagonal), and $A_{4/3}$ (conductor $9$, genuinely non-tridiagonal).
+\end{itemize}
+
+\section{Four Highlighted Rank-Four Families and Companion Multiplets}
+
+Table~\ref{tab:families} summarizes four highlighted families from $\mathcal{B}_4$, including the newly extracted exact $S$-dual gap $4/11$ of $A_{18/11}$ (radial error $-1.78\times 10^{-15}$ at $\varepsilon = 0.35$; dual gap $3/11$, error $+1.60\times 10^{-14}$).
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccl}
+\toprule
+Family & $c_{\mathrm{eff}}(A)$ & Dual $c_{\mathrm{eff}}(A^{-1})$ & $\det A$ & Structural class & Number Field ($\Delta$) & $S$-Dual Gap \\
+\midrule
+$A_{42/19}$ & $42/19$ & $34/19$ & $1$ & Tridiagonal $A^{(4)}$ & $\mathbb{Q}(\cos\tfrac{2\pi}{19})$ ($19^8$) & $5/19$ \\
+$A_{47/19}$ & $47/19$ & $29/19$ & $1/4$ & Tadpole-tail $B^{(4)}$ & $\mathbb{Q}(\cos\tfrac{2\pi}{19})$ ($19^8$) & $8/19$ \\
+$A_{106/35}$ & $106/35$ & $34/35$ & $1/4$ & $\mathcal{F}$-fusion ($\cong D_4$) & $\mathbb{Q}(\cos\tfrac{2\pi}{7},\sqrt{5})$ & $13/35$ \\
+$A_{18/11}$ & $18/11$ & $26/11$ & $3/4$ & $\mathcal{F}$-fusion ($G_{18}$) & $\mathbb{Q}(\cos\tfrac{2\pi}{11})$ ($11^4$) & $4/11$ (dual $3/11$) \\
+\bottomrule
+\end{tabular}
+\caption{Four highlighted rank-$4$ modular Nahm families verified to $50$-digit $c_2 = 0$ and $10^{-14}$--$10^{-15}$ radial precision.}
+\label{tab:families}
+\end{table}
+
+The four explicit symmetric matrices and their inverses are:
+\begin{align*}
+A_{42/19} &= \begin{pmatrix} 1 & -1/2 & -1 & 0 \\ -1/2 & 3/2 & 0 & 1 \\ -1 & 0 & 2 & 0 \\ 0 & 1 & 0 & 2 \end{pmatrix}, &
+A_{42/19}^{-1} &= \begin{pmatrix} 4 & 2 & 2 & -1 \\ 2 & 2 & 1 & -1 \\ 2 & 1 & 3/2 & -1/2 \\ -1 & -1 & -1/2 & 1 \end{pmatrix}, \\[3pt]
+A_{47/19} &= \begin{pmatrix} 1/2 & 0 & -1/2 & 0 \\ 0 & 1 & -1/2 & -1 \\ -1/2 & -1/2 & 3/2 & 1 \\ 0 & -1 & 1 & 2 \end{pmatrix}, &
+A_{47/19}^{-1} &= \begin{pmatrix} 4 & 0 & 2 & -1 \\ 0 & 2 & 0 & 1 \\ 2 & 0 & 2 & -1 \\ -1 & 1 & -1 & 3/2 \end{pmatrix}, \\[3pt]
+A_{106/35} &= \begin{pmatrix} 1 & -1/2 & 1 & -1 \\ -1/2 & 1 & -1 & 0 \\ 1 & -1 & 2 & -1 \\ -1 & 0 & -1 & 2 \end{pmatrix}, &
+A_{106/35}^{-1} &= \begin{pmatrix} 4 & 2 & 0 & 2 \\ 2 & 4 & 2 & 2 \\ 0 & 2 & 2 & 1 \\ 2 & 2 & 1 & 2 \end{pmatrix}, \\[3pt]
+A_{18/11} &= \begin{pmatrix} 1 & 0 & -1/2 & 0 \\ 0 & 1 & 1/2 & 1 \\ -1/2 & 1/2 & 3/2 & 1 \\ 0 & 1 & 1 & 2 \end{pmatrix}, &
+A_{18/11}^{-1} &= \begin{pmatrix} 4/3 & 0 & 2/3 & -1/3 \\ 0 & 2 & 0 & -1 \\ 2/3 & 0 & 4/3 & -2/3 \\ -1/3 & -1 & -2/3 & 4/3 \end{pmatrix}.
+\end{align*}
+
+\begin{proposition}[Exact $19$-Gon Cyclotomic Field and Partial Legendre Link]\label{prop:19gon}
+Set $s_k = 2\sin(k\pi/19)$. The unique real saddle points in $(0,1)^4$ of $A_{42/19}$ and $A_{47/19}$ are given explicitly in $\mathbb{Q}(\cos(2\pi/19))$ (degree $9$, discriminant $19^8$) by
+\[
+z^{(42/19)} = \left(\frac{s_2^2}{s_5^2},\;\frac{s_2^2}{s_3^2},\;\frac{s_2}{s_7},\;\frac{s_1 s_3}{s_2^2}\right), \qquad
+z^{(47/19)} = \left(\frac{s_3^2}{s_8^2},\;\frac{s_1^2}{s_2^2},\;\frac{s_3^2}{s_5^2},\;\frac{s_1 s_5}{s_3^2}\right),
+\]
+coupled by the exact partial Legendre involution $z_2^{(42/19)} + z_4^{(47/19)} = 1$ and $z_4^{(42/19)} + z_2^{(47/19)} = 1$.
+\end{proposition}
+
+\begin{proof}
+Using $\sin^2 A - \sin^2 B = \sin(A+B)\sin(A-B)$ and $s_{19-k} = s_k$, we have $s_3^2 - s_2^2 = s_5 s_1$, $s_2^2 - s_1^2 = s_3 s_1$, $s_5^2 - s_2^2 = s_7 s_3$, $s_8^2 - s_3^2 = s_8 s_5$, and $s_7 - s_2 = s_5 s_3 / s_2$. Direct substitution verifies~\eqref{eq:nahm} for every $i \in \{1,2,3,4\}$ in both systems and yields both Legendre sums immediately.
+\end{proof}
+
+\subsection{Companion Shift Multiplets}
+
+Exhaustively scanning all $6{,}561$ quarter-integer shifts $b \in (\tfrac{1}{4}\mathbb{Z})^4 \cap [-1,1]^4$ via exact degree-$3$ polynomial fitting of $c_2(A,b)$ finds $5$ verified companion shifts inside $[-1,1]^4$ for each of the four matrices ($20/20$ radial errors in $[7.1\times 10^{-15},\, 3.8\times 10^{-13}]$ at $\varepsilon = 0.35$). Theorem~\ref{thm:cv} further predicts the $6$th tensor-product shift $b^{(6)} = (\tfrac{3}{2}, -\tfrac{1}{2}, 2, -2)$ of $A_{106/35}$ outside $[-1,1]^4$ ($|c_2| < 1.8\times 10^{-37}$).
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcc}
+\toprule
+Matrix & Companion shifts $b \in (\frac{1}{4}\mathbb{Z})^4 \cap [-1,1]^4$ (+ outer member) & Conformal weights $h(b)$ & Max err ($\varepsilon{=}0.35$) \\
+\midrule
+$A_{42/19}$ & $(0,0,0,0),\, (-\tfrac{1}{2},0,1,0),\, (0,0,1,0),\, (0,-\tfrac{1}{2},1,0),\, (0,\tfrac{1}{2},1,1)$ & $0,\,\tfrac{17}{76},\,\mathbf{\tfrac{5}{19}},\,\tfrac{11}{38},\,\tfrac{17}{38}$ & $3.84{\times}10^{-13}$ \\
+$A_{47/19}$ & $(0,0,0,0),\, (\tfrac{1}{2},0,0,0),\, (\tfrac{1}{2},0,-\tfrac{1}{2},0),\, (\tfrac{1}{2},-\tfrac{1}{2},\tfrac{1}{2},1),\, (\tfrac{1}{2},0,\tfrac{1}{2},1)$ & $0,\,\tfrac{5}{76},\,\tfrac{7}{76},\,\tfrac{21}{76},\,\tfrac{23}{76}$ & $1.95{\times}10^{-14}$ \\
+$A_{106/35}$ & $(0,0,0,0),\, (\tfrac{1}{2},0,0,0),\, (\tfrac{1}{2},0,1,-1),\, (1,-\tfrac{1}{2},1,-1),\, (1,0,1,-1)$ & $0,\,\tfrac{1}{14},\,\tfrac{3}{10},\,\tfrac{5}{14},\,\mathbf{\tfrac{13}{35}}$ & $2.49{\times}10^{-14}$ \\
+ & \quad $+$ outer shift $(\tfrac{3}{2},-\tfrac{1}{2},2,-2)$ (Theorem~\ref{thm:cv} transport) & $\tfrac{43}{70}$ & $|c_2|{<}2{\times}10^{-37}$ \\
+$A_{18/11}$ & $(0,0,0,0),\, (0,0,-\tfrac{1}{2},0),\, (-\tfrac{1}{2},\tfrac{1}{2},0,0),\, (-\tfrac{1}{2},\tfrac{1}{2},\tfrac{1}{2},1),\, (0,1,\tfrac{1}{2},1)$ & $0,\,\tfrac{1}{22},\,\tfrac{5}{44},\,\tfrac{9}{44},\,\tfrac{5}{22}$ & $7.11{\times}10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\caption{Verified rank-$4$ companion shift vectors inside $[-1,1]^4$, plus the $6$th tensor-product member of $A_{106/35}$. Bold weights match the leading $S$-dual gaps.}
+\label{tab:multiplets}
+\end{table}
+
+\section{Shifted \texorpdfstring{$q$}{q}-Chu--Vandermonde Fusion, Pentagon Moves, and Tropical De-Fusion}
+
+The $2$-to-$3$ $q$-Chu--Vandermonde splitting is the $q$-series incarnation of the quantum dilogarithm pentagon ($2$--$3$ Pachner) move~\cite{DimofteGaroufalidis2013} and complements Cao and Wang's rank-lifting operators~\cite{CaoWang2024,CaoWang2025}.
+
+\begin{theorem}[Shifted Fusion, Sharp PD Criterion, and Pentagon Saddle Law]\label{thm:cv}
+Let $G$ be any positive-definite symmetric $r\times r$ rational matrix ($r \ge 2$), pick distinct indices $(\alpha,\beta)$, and let $P \in \{0,1\}^{r \times (r+1)}$ be the linear map $(n_k, n_i, n_j, n_{\mathrm{rest}}) \mapsto (n_k + n_i,\; n_k + n_j,\; n_{\mathrm{rest}})$. Define $M = \mathcal{F}_{\alpha,\beta}(G) = P^\top G P + E_{ij}$ ($\tfrac{1}{2}n^\top M n = \tfrac{1}{2}(Pn)^\top G(Pn) + n_i n_j$). Then:
+\begin{enumerate}
+\item \textbf{Unconditional shifted $q$-series identity:} For every $b \in \mathbb{Q}^r$ and $c \in \mathbb{Q}$, $f_{\mathcal{F}_{\alpha,\beta}(G),\, P^\top b,\, c}(q) \equiv f_{G,\, b,\, c}(q)$.
+\item \textbf{Sharp determinant and PD boundary:} $\det \mathcal{F}_{\alpha,\beta}(G) = \det G \cdot \bigl(2 - (e_\alpha - e_\beta)^\top G^{-1}(e_\alpha - e_\beta)\bigr)$, so $M \succ 0$ iff $(e_\alpha - e_\beta)^\top G^{-1}(e_\alpha - e_\beta) < 2$.
+\item \textbf{Exact $5$-term Pentagon / $2$--$3$ Pachner saddle map:} Setting $z_k = z_\alpha + z_\beta - z_\alpha z_\beta$, $z_i = z_\alpha/z_k$, $z_j = z_\beta/z_k$, and $z_\ell = (z_G)_\ell$ ($\ell \notin \{\alpha,\beta\}$) solves~\eqref{eq:nahm} for $M$ identically and preserves $c_{\mathrm{eff}}(M) = c_{\mathrm{eff}}(G)$ by Rogers's $5$-term identity.
+\item \textbf{Semigroup No-Go for prime-conductor jumps:} $\langle \mathcal{F}, \mathcal{I}\rangle$ strictly preserves $K(z_G)$, $\pm\xi_G$, and $c_{\mathrm{eff}}\bmod\mathbb{Z}$, so it can never jump to a new prime conductor from a single irreducible seed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), put $a = n_k + n_i$, $b' = n_k + n_j$ ($0 \le n_k \le \min(a,b')$) and sum over $n_k$ via $q$-Chu--Vandermonde. For (2), $n_i n_j = (n_k - \tfrac{a+b'}{2})^2 - \tfrac{1}{4}(a-b')^2$ makes $M$ unimodularly congruent to $\mathrm{diag}(2)\oplus(G - \tfrac{1}{2}(e_\alpha-e_\beta)(e_\alpha-e_\beta)^\top)$. For (3), direct substitution gives $1-z_i = (1-z_\alpha)z_\beta/z_k$, $1-z_j = z_\alpha(1-z_\beta)/z_k$, and $1-z_k = (1-z_\alpha)(1-z_\beta)$. For (4), $\mathcal{F}$ acts rationally on $z$ and fixes $\xi_A$, while $\mathcal{I}$ maps $z \mapsto 1-z$ and negates $\xi_A$.
+\end{proof}
+
+\begin{corollary}[Unconditional Dual Identity and Exact $D_4$ Lattice Isometry for $A_{106/35}$]\label{cor:106}
+Setting $a = n_2 + n_3$, $m_1 = n_2 + n_4$, $m_2 = n_1$ gives $A_{106/35}^{-1} = \mathcal{F}\bigl((2)\oplus\bigl(\begin{smallmatrix}2&2\\2&4\end{smallmatrix}\bigr)\bigr)$, proving unconditionally that
+\[
+f_{A_{106/35}^{-1},0,0}(q) \;=\; G_{\mathrm{RR}}(q)\,\mathrm{AG}_{7,1}(q) \;=\; \frac{1}{(q,q^4;q^5)_\infty\,(q,q^2,q^5,q^6;q^7)_\infty},
+\]
+and generating all $6$ dual shifts via $b_A = A_{106/35} P^\top b_G$. Moreover, $U^\top A_{106/35}^{-1} U = C_{D_4}$ for $U = \left(\begin{smallmatrix}0&-1&0&1\\0&0&1&-1\\0&-1&0&2\\1&1&-1&-1\end{smallmatrix}\right)$ ($\det U = +1$), so the single $D_4$ lattice yields conductor-$4$ $\Theta_{D_4}(q)$, conductor-$8$ $f_{C_{D_4},0,0}(q)$, and conductor-$35$ $G_{\mathrm{RR}}\,\mathrm{AG}_{7,1}(q)$.
+\end{corollary}
+
+\begin{corollary}[Weighted Multi-Step Tropical De-Fusion: $O(r^4)$ Global Solver for Indefinite NNQPs]\label{cor:tropical}
+In the tropical limit $q \to 0$, generalize fusion to arbitrary positive weights $c_\alpha, c_\beta > 0$ and $\lambda > 0$: $P = [I_r \mid c_\alpha e_\alpha + c_\beta e_\beta]$, $M = P^\top G P + \lambda(e_\alpha e_\beta^\top + e_\beta e_\alpha^\top)$, $d = P^\top b$. Even when iterated $s$ times with large $\lambda$ (creating $s$ negative eigenvalues), any feasible $n \ge 0$ with $n_\alpha, n_\beta > 0$ strictly lowers $\tfrac{1}{2}n^\top M n - d^\top n$ under $(n_\alpha, n_\beta, n_k) \mapsto (n_\alpha - c_\alpha\delta, n_\beta - c_\beta\delta, n_k + \delta)$ with $\delta = \min(n_\alpha/c_\alpha, n_\beta/c_\beta)$ while leaving $Pn$ invariant. Hence $\min_{n \ge 0}(\tfrac{1}{2}n^\top M n - d^\top n) = \min_{m \ge 0}(\tfrac{1}{2}m^\top G m - b^\top m)$ identically, and unknown scrambled pivots $(k,\alpha,\beta)$ are recognized and recursively inverted in $O(r^4)$ time via the linear system $M_{kl} = c_\alpha M_{\alpha l} + c_\beta M_{\beta l}$ ($l \notin \{k,\alpha,\beta\}$), $d_k = c_\alpha d_\alpha + c_\beta d_\beta$, $M_{kk} = c_\alpha M_{k\alpha} + c_\beta M_{k\beta}$. Across $40/40$ scrambled rank-$7/9$ and $20/20$ deeply indefinite rank-$12$ ($6$-fusion) benchmarks, our de-fusion compiler certified $100\%$ global optima to $2.7\times 10^{-15}$ in $2.8$--$15.6\text{ ms}$, whereas $16$-start projected gradient descent trapped in suboptimal local minima on $8/20$ ($40\%$) rank-$12$ trials (max gap $0.41$).
+\end{corollary}
+
+\section{Euler Collapse, Complete Proof of \texorpdfstring{$A_{42/19}$}{A42/19}, and Conductor-\texorpdfstring{$(6r-5)$}{(6r-5)} Towers}\label{sec:towers}
+
+Permuting indices of $A_{42/19}$ to $(n_3, n_1, n_2, n_4)$ reveals that $A_{42/19}$ is secretly \textbf{tridiagonal}, and the unit diagonal $(A_{42/19}^{-1})_{44} = 1$ triggers \emph{Euler's $q$-exponential collapse} $\mathcal{E}$, linking $A_{42/19}$ to~\cite{BaekGang,HakimogluBrown}.
+
+\begin{theorem}[Unconditional Proof of $f_{A_{42/19}^{-1},0,0}(q)$ and Infinite Tower $A^{(r)}$]\label{thm:tower}
+For every integer $r \ge 2$, define $(A^{(r)})^{-1}$ by
+\[
+\frac{1}{2}\,n^\top (A^{(r)})^{-1} n \;=\; \sum_{t=0}^{r-2}\left(\frac{n_{r-1}}{2} + \sum_{j=1}^{t} n_j\right)^2 + \frac{1}{2}n_r^2 - n_r\left(\frac{n_{r-1}}{2} + \sum_{j=1}^{r-2} n_j\right).
+\]
+Applying Euler collapse $\mathcal{E}_r$ followed by $r - 2$ infinite Bailey steps ($\rho_1,\rho_2\to\infty$) and one $(-q^{\{1/2,1\}})$-step to Slater's $a = 1, q$ cubic Bailey pairs proves unconditionally for all $r \ge 2$ that $f_{(A^{(r)})^{-1},0,0}(q)$ is a modular sum of two Watson quintuple products of conductor $6r - 5$ (at $z = q^{(2r-1)/2}$ and $z = q^{2r-2}$), with
+\[
+\det(A^{(r)}) = 2^{4-r}, \qquad c_{\mathrm{eff}}\bigl((A^{(r)})^{-1}\bigr) = \frac{12r - 14}{6r - 5}, \qquad c_{\mathrm{eff}}(A^{(r)}) = \frac{6r^2 - 17r + 14}{6r - 5}.
+\]
+In particular, $A_{42/19} = A^{(4)}$ is the \textbf{unique unimodular member} of the tower, with
+\begin{align}
+f_{A_{42/19}^{-1},0,0}(q) \;=\;
+&\frac{(-q^{1/2};q)_\infty^2}{(q;q)_\infty}\,(q^{7/2}, q^{31/2}, q^{19}; q^{19})_\infty\,(q^{12}, q^{26}; q^{38})_\infty \nonumber\\
+&+\; \frac{2\,q^{3/4}\,(-q;q)_\infty^2}{(q;q)_\infty}\,(q^6, q^{13}, q^{19}; q^{19})_\infty\,(q^7, q^{31}; q^{38})_\infty.
+\end{align}
+\end{theorem}
+\begin{proof}
+Putting $L = \sum_{j=1}^{r-2} n_j + \tfrac{1}{2}n_{r-1}$ collapses the $n_r$-sum via $\sum_{n_r\ge 0} \frac{q^{\binom{n_r}{2} + n_r(\frac{1}{2}-L)}}{(q;q)_{n_r}} = (-q^{\frac{1}{2}-L};q)_\infty$, splitting $n_{r-1}$ by parity into two decoupled nested Bailey chains of depth $r - 2$ on Slater's cubic seeds $\beta_m^{(0)} = 1/(q;q)_{2m}$ ($a=1$) and $1/(q^2;q)_{2m}$ ($a=q$). Applying Bailey's Lemma $r-2$ times with $\rho_1,\rho_2\to\infty$ and once with $\rho_1 = -q^{1/2}$ (resp.\ $-q$), $\rho_2\to\infty$ yields Watson's Quintuple Product Identity at $Q = q^{6r-5}$.
+\end{proof}
+
+\begin{remark}[Tadpole-Tail Tower $B^{(r)}$ and the Two Non-Tridiagonal Rank-$4$ Survivors]
+Iterated tadpole-tail extensions $\mathcal{L}^{(2)}$ from $B^{(3)}$ ($22/13$) yield the companion tower $B^{(r)}$ ($\det = 2^{-(r-2)}$, $c_{\mathrm{eff}}(B^{(r)}) = c_{\mathrm{eff}}(A^{(r)}) + \frac{5}{6r-5}$, containing $A_{47/19} = B^{(4)}$). The only two non-tridiagonal survivors in $\mathcal{B}_4$ are $A_{4/3}$ (conductor $9$, pure-product multisections $[q^{\mathbb{Z}+3/4}]f_{A_{4/3},0} = 2q^{3/4}\frac{(q^4,q^{14},q^{18};q^{18})_\infty}{(q;q)_\infty(q;q^2)_\infty}$ and $[q^{\mathbb{Z}+2/3}]f_{A_{4/3}^{-1},0} = 6q^{2/3}\frac{(q^2,q^7,q^9;q^9)_\infty(q^3;q^3)_\infty^3}{(q;q)_\infty^4}$) and $A_{16/7}$ (conductor $21$, degree-$6$ saddle polynomial $x^6+7x^5+14x^4-21x^2-7x+7=0$).
+\end{remark}
+
+\section{12.88-Billion Rank-Five/Six Census, Six Non-Tridiagonal Towers, and Unconditional Proof of Tower III}
+
+Scaling our B200 solver to $10{,}737{,}418{,}240$ rank-$5$ matrices ($2.32\times 10^9$ connected PD solves in $41.5\text{ s}$, $56.0\times 10^6$ solves/s) and $2{,}147{,}483{,}648$ rank-$6$ matrices ($3.52\times 10^8$ PD solves in $10.35\text{ s}$, $34.0\times 10^6$ solves/s) uncovered $9$ distinct irreducible non-tridiagonal rank-$5$ prime-conductor families up to \textbf{$p = 31$} (Table~\ref{tab:rank5}) and rank-$6$ prime conductors up to \textbf{$p = 41$} ($150/41$, $172/41$, $158/37$, plus rediscovery of $A^{(6)} = 128/31$). Re-evaluating all $9$ rank-$5$ winners via Schur-complement-pruned vectorized $5$D sums at $\varepsilon \in \{0.25, 0.35\}$ tightens their radial precision by $7$--$8$ orders of magnitude to $10^{-14}$--$10^{-15}$ (and $0.00$ / $5.27\times 10^{-29}$ on $A_{60/31}$).
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcclccc}
+\toprule
+$c_{\mathrm{eff}}$ & $\det A$ & Tower / Class & Upper triangle of $2A$ (row-major) & Err ($\varepsilon{=}0.35$) & Err ($\varepsilon{=}0.25$) & $S$-gap \\
+\midrule
+$52/17$ & $1/2$ & VII ($6r{-}13$) & $(2,0,0,-1,-2;\, 2,-1,0,0;\, 2,-1,0;\, 3,2;\, 4)$ & $-5.3{\times}10^{-15}$ & $-1.1{\times}10^{-14}$ & $8/17$ \\
+$46/17^\dagger$ & $1/2$ & VI ($13r{-}31$) & $(2,0,-1,-2,0;\, 2,-1,0,2;\, 3,2,-2;\, 4,0;\, 4)$ & $-3.6{\times}10^{-15}$ & $-7.1{\times}10^{-15}$ & $5/17$ \\
+$62/19$ & $3/8$ & Non-trid. & $(2,-1,0,0,-2;\, 2,0,-1,2;\, 2,-1,0;\, 3,0;\, 4)$ & $-7.1{\times}10^{-15}$ & $-7.1{\times}10^{-15}$ & $9/19$ \\
+$53/23$ & $3/2$ & VIII ($5r{-}2$) & $(2,-1,0,0,0;\, 3,-1,2,0;\, 3,-2,2;\, 4,0;\, 4)$ & $-1.8{\times}10^{-15}$ & $-5.3{\times}10^{-15}$ & $8/23$ \\
+$84/23$ & $1/8$ & V ($\cong\tfrac{1}{2}D_5$) & $(2,-1,0,0,0;\, 2,-1,0,0;\, 2,-1,-2;\, 2,2;\, 4)$ & $-7.1{\times}10^{-15}$ & $-1.4{\times}10^{-14}$ & $8/23$ \\
+$77/29$ & $1$ & IV-B ($8r{-}11$) & $(2,-1,0,0,-2;\, 3,-1,-2,2;\, 3,2,0;\, 4,0;\, 4)$ & $-7.1{\times}10^{-15}$ & $-7.1{\times}10^{-15}$ & $10/29$ \\
+$95/29$ & $1/2$ & IV ($8r{-}11$) & $(2,-1,0,0,-2;\, 2,0,-1,2;\, 3,-1,0;\, 3,-2;\, 4)$ & $+6.7{\times}10^{-13}$ & $-1.4{\times}10^{-14}$ & $7/29$ \\
+$60/31$ & $4$ & \textbf{Sporadic (CM)} & $(3,2,-2,-1,0;\, 4,0,0,0;\, 4,2,0;\, 4,2;\, 4)$ & $+2.4{\times}10^{-13}$ & $\mathbf{0.00}$ & $8/31$ \\
+$83/31$ & $1/2$ & III ($10r{-}19$) & $(2,-1,0,2,0;\, 2,-1,-2,0;\, 3,0,2;\, 4,0;\, 4)$ & $-3.6{\times}10^{-15}$ & $-7.1{\times}10^{-15}$ & $10/31$ \\
+\bottomrule
+\end{tabular}
+\caption{All $9$ distinct irreducible non-tridiagonal rank-$5$ prime-conductor families (all satisfy $|c_1 + c_{\mathrm{eff}}/24| < 10^{-38}$ and $|c_2| < 10^{-36}$ on both $A$ and $A^{-1}$). $^\dagger A_{46/17}$ and $A_{39/17}$ are exact Zagier duals (true conductor $34$).}
+\label{tab:rank5}
+\end{table}
+
+Eight of the nine families organize into six infinite non-tridiagonal towers (four radiating from the rank-$4$ unimodular nexus $A_{16/7}$, verified to $|c_2| < 10^{-35}$ through $r = 7$--$9$):
+\begin{itemize}
+\item \emph{Tower III} ($m(r) = 10r-19$, $\det = 2^{4-r}$): $r=3\;(9/11)$, $r=4\;(16/7)$, $r=5\;(83/31)$, $r=6\;(150/41)$, $r=7\;(79/17)$.
+\item \emph{Tower IV/IV-B} ($8r{-}11$)\\ $r{=}4\,(16/7)$, $r{=}5\,(95/29, 77/29)$, $r{=}6\,(158/37, 122/37)$, $r{=}8\,(260/53)$, $r{=}9\,(353/61)$.
+\item \emph{Tower V} ($m(r) = 5r-2$, $\cong \tfrac{1}{2}D_r$): $r=4\;(8/3)$, $r=5\;(84/23)$, $r=6\;(65/14)$, $r=7\;(62/11)$, $r=8\;(126/19)$, $r=9\;(328/43)$; and \emph{Tower VIII} ($5r-2$): $r=5\;(53/23)$, $r=6\;(43/14)$.
+\item \emph{Tower VI} ($m(r) = 13r-31$): $r=4\;(12/7)$, $r=5\;(46/17)$, $r=6\;(174/47)$, $r=8\;(416/73)$; and \emph{Tower VII} ($6r-13$): $r=5\;(52/17)$, $r=6\;(93/23)$, $r=7\;(146/29)$.
+\end{itemize}
+
+\begin{theorem}[Unconditional All-Rank Modularity of Non-Tridiagonal Tower III]\label{thm:tower3}
+For every $r = d + 3 \ge 3$ ($m = 10r - 19$), Euler collapse $\mathcal{E}_r$ reduces $f_{(A_{\mathrm{III}}^{(r)})^{-1},0,0}(q)$ to a $d$-step Bailey chain on the Rogers--Ramanujan-dressed Slater seeds
+\[
+\beta_n^{\mathrm{even}}(q) = \frac{1}{(q;q)_{2n}}\sum_{m\ge 0}\frac{q^{(m-n)^2}}{(q;q)_m}, \qquad
+\beta_n^{\mathrm{odd}}(q) = \frac{1}{(q^2;q)_{2n}}\sum_{m\ge 0}\frac{q^{(m-n)(m-n-1)}}{(q;q)_m}.
+\]
+Their exact Bailey partners relative to $a = 1$ and $a = q$ hold unconditionally for \textbf{all} $n \ge 0$:
+\begin{align*}
+\alpha_n^{\mathrm{even}} &= \begin{cases}
+G_{\mathrm{RR}}(q) & (n=0),\\
+(q^{15k^2-k} + q^{15k^2+k})\,G_{\mathrm{RR}}(q) & (n=5k,\; k\ge 1),\\
+q^{15k^2+7k+1}\,H_{\mathrm{RR}}(q) & (n = |5k+1|,\; k\in\mathbb{Z}),\\
+-q^{15k^2+11k+2}\,G_{\mathrm{RR}}(q) - q^{15k^2+13k+3}\,H_{\mathrm{RR}}(q) & (n = |5k+2|,\; k\in\mathbb{Z}),
+\end{cases} \\[4pt]
+\alpha_n^{\mathrm{odd}} &= \begin{cases}
+q^{15k^2+4k}\,G_{\mathrm{RR}}(q) + q^{15k^2+2k}\,H_{\mathrm{RR}}(q) & (n\equiv 0,4\pmod 5;\; k=\tfrac{n}{5}\text{ or }-\tfrac{n+1}{5}),\\
+-q^{15k^2+8k+1}\,H_{\mathrm{RR}}(q) & (n\equiv 1,3\pmod 5;\; k=\tfrac{n-1}{5}\text{ or }-\tfrac{n+2}{5}),\\
+-(q^{15k^2+14k+3} + q^{15k^2+16k+4})\,G_{\mathrm{RR}}(q) & (n=5k+2,\; k\ge 0).
+\end{cases}
+\end{align*}
+Consequently, for every $r \ge 3$ (including $A_{16/7}$, $A_{83/31}$, and $A_{150/41}$), $f_{(A_{\mathrm{III}}^{(r)})^{-1},0,0}(q)$ is unconditionally modular: an exact linear combination of $G_{\mathrm{RR}}(q)$ and $H_{\mathrm{RR}}(q)$ times modulus-$5(10r-19)$ bilateral Jacobi theta functions.
+\end{theorem}
+
+\begin{proof}
+Set $S_{2n}(q) = \sum_{m\ge 0} q^{(m-n)^2}/(q;q)_m$ and $S_{2n+1}(q) = \sum_{m\ge 0} q^{(m-n)(m-n-1)}/(q;q)_m$. Splitting $1 = (1-q^m)+q^m$ and shifting $m\mapsto m+1$ yields $S_M = S_{M-2} + q^{\lfloor M/2\rfloor} S_{M-1}$ for all $M \ge 2$, with $S_0 = G_{\mathrm{RR}}$ and $S_1 = G_{\mathrm{RR}} + H_{\mathrm{RR}}$. Thus $S_M(q) = A_M(q) G_{\mathrm{RR}}(q) + B_M(q) H_{\mathrm{RR}}(q)$ where $A_M, B_M \in \mathbb{Z}[q]$ satisfy $X_M = X_{M-2} + q^{\lfloor M/2\rfloor} X_{M-1}$, $(A_0,A_1)=(1,1)$, $(B_0,B_1)=(0,1)$. Passing to reciprocal polynomials $\tilde{X}_M(q) = q^{\lfloor M^2/4\rfloor} X_M(q^{-1})$ converts this identically into Schur's (1917) polynomial recurrence $\tilde{X}_M = \tilde{X}_{M-1} + q^{M-1}\tilde{X}_{M-2}$~\cite{Schur1917}, whose exact closed forms are
+\[
+d_M(q) = \sum_{j\in\mathbb{Z}} (-1)^j q^{\frac{j(5j+1)}{2}} \begin{bmatrix} M \\ \lfloor(M-5j)/2\rfloor \end{bmatrix}_q, \qquad
+e_M(q) = \sum_{j\in\mathbb{Z}} (-1)^j q^{\frac{j(5j+3)}{2}} \begin{bmatrix} M \\ \lfloor(M-5j-1)/2\rfloor \end{bmatrix}_q.
+\]
+Inverting $q \mapsto q^{-1}$ via $q^{\lfloor M^2/4\rfloor}\left[\begin{smallmatrix} M \\ \lfloor M/2\rfloor - r \end{smallmatrix}\right]_{q^{-1}} = q^{r^2 + (M\bmod 2)r}\left[\begin{smallmatrix} M \\ \lfloor M/2\rfloor - r \end{smallmatrix}\right]_q$ and dividing by $(q;q)_{2n}$ (resp.\ $(1-q)(q^2;q)_{2n}$) produces the exact defining Bailey relation $\beta_n = \sum_{r=0}^n \frac{\alpha_r}{(q;q)_{n-r}(aq;q)_{n+r}}$ with the stated $\alpha_n^{\mathrm{even}}, \alpha_n^{\mathrm{odd}}$ for all $n \ge 0$. Iterating Bailey's Lemma $d = r - 3$ times and closing with $(-q^{1/2};q)_\infty$ and $(-q;q)_\infty$ completes the proof.
+\end{proof}
+
+\section{The Sporadic Prime-31 Jewel \texorpdfstring{$A_{60/31}$}{A60/31}: Weight-1 CM Binary Theta Structure}\label{sec:6031}
+
+Among all $9$ rank-$5$ prime-conductor families, only $A_{60/31}$ ($\det = 4$) resists every rank-$6$ leaf and $\mathcal{L}^{(2)}$ extension. Its Nahm equations eliminate to the monic degree-$15$ cyclotomic unit polynomial for $x_1 = 1 - z_1$,
+\begin{align*}
+t^{15} &+ 105t^{14} + 805t^{13} - 1911t^{12} - 3861t^{11} + 15015t^{10} - 14235t^9 - 2565t^8 \\
+&+ 15804t^7 - 13776t^6 + 5418t^5 - 600t^4 - 315t^3 + 135t^2 - 20t + 1 = 0,
+\end{align*}
+of discriminant $31^{14}$ (maximal real subfield $\mathbb{Q}(\cos\tfrac{2\pi}{31})$), with $C_0(A_{60/31}^{-1}) = \frac{8}{\sqrt{31}}\sin(\frac{10\pi}{31})$ (verified to $60$ digits; dual radial error at $\varepsilon = 0.2$ is $5.27\times 10^{-29}$, dual $S$-gap $10/31$).
+
+Because $(A_{60/31}^{-1})_{22} = (A_{60/31}^{-1})_{44} = 1$ and $(A_{60/31}^{-1})_{24} = 0$, $f_{A_{60/31}^{-1},0,0}(q)$ admits an \textbf{unconditional decoupled double Euler collapse} $\mathcal{E}_2 \circ \mathcal{E}_4$, splitting into four disjoint residue sectors mod $q^{1/2}$ (\texttt{EE} at $q^0$, \texttt{EO} at $q^{3/8}$, \texttt{OE} at $q^{5/8}$, \texttt{OO} at $q^{3/4}$) with all cross-terms canceling identically. For instance, in the \texttt{EE} sector, $[q^{\mathbb{Z}}\oplus q^{\mathbb{Z}+1/2}]f_{A_{60/31}^{-1},0} = (-q^{1/2};q)_\infty^2 R_{\mathrm{EE}}(q)$ with
+\[
+R_{\mathrm{EE}}(q) \;=\; \sum_{m\ge 0}\frac{q^{m^2}}{(q;q)_{2m}}\!\left(\sum_{N\ge m}\frac{(-q^{1/2};q)_N\, q^{N^2/2}}{(q;q)_{N-m}}\right)\!\left(\sum_{k\ge 0}\frac{(-q^{1/2};q)_{m+k}\, q^{k^2}}{(q;q)_{2k}}\right),
+\]
+and analogously for $R_{\mathrm{EO}}, R_{\mathrm{OE}}, R_{\mathrm{OO}}$.
+
+Unlike every known $1$D Bailey-chain Nahm sum, the collapsed $3$-fold sums $R_{\bullet}(q)$ match exact \textbf{weight-$1$ complex-multiplication (CM) binary theta series} of the order-$8$ ideal class $Q(x,y) = 7x^2 + 2xy + 9y^2$ (discriminant $-248 = -8\cdot 31$) generating $\mathrm{Cl}(\mathbb{Q}(\sqrt{-62})) \cong \mathbb{Z}/8\mathbb{Z}$:
+
+\begin{conjecture}[Verified Weight-$1$ CM Binary Theta Identities for $A_{60/31}^{-1}$ and $A_{60/31}$]\label{conj:6031}
+Let $Q(x,y) = 7x^2 + 2xy + 9y^2$. Across all four dual sectors (verified with $0 / 1{,}204$ exact coefficient errors through $q^{150}$),
+\begin{align*}
+(q^{1/2};q^{1/2})_\infty(q^2;q^2)_\infty\, R_{\mathrm{EE}}(q) &= \sum_{\substack{7x+y\equiv 1\,(31)\\ 2\mid x,\; 2\nmid y}} (-1)^{\lfloor\frac{x+y-1}{4}\rfloor}\, q^{\frac{Q(x,y)-9}{496}}, \\
+(q^{1/2};q^{1/2})_\infty(q^2;q^2)_\infty\, R_{\mathrm{EO}}(q) &= \sum_{\substack{7x+y\equiv 15\,(31)\\ x+y\text{ odd}}} -\chi_4(x+y)\, q^{\frac{Q(x,y)-41}{124}}, \\
+\frac{(q;q)_\infty^3}{(q^2;q^2)_\infty}\, R_{\mathrm{OE}}(q) &= \sum_{\substack{7x+y\equiv 4\,(31)\\ 2\mid x,\; 2\nmid y}} \chi_4(y)\, q^{\frac{Q(x,y)-113}{248}}, \\
+\frac{(q;q)_\infty^3}{(q^2;q^2)_\infty}\, R_{\mathrm{OO}}(q) &= \sum_{\substack{7x+y\equiv 1\,(31)\\ 2\nmid x,\; 2\mid y}} (-1)^{\lfloor\frac{x+y-1}{4}\rfloor}\, q^{\frac{Q(x,y)-319}{496}}.
+\end{align*}
+On the primal side, $f_{A_{60/31},0,0}(q)$ switches to the imaginary quadratic field $\mathbb{Q}(\sqrt{-31})$ ($h(-31)=3$, verified with $0/51$ and $0/56$ exact errors to $q^{50}$--$q^{55}$):
+\begin{align*}
+(q;q)_\infty^2\,[q^{\mathbb{Z}}]f_{A_{60/31},0}(q) &= \sum_{\substack{x\equiv 1\,(31),\; y\in\mathbb{Z}\\ x+y\text{ odd}}} (-1)^y \chi_3(x)\, q^{\frac{x^2 + 93y^2 - 1}{372}}, \\
+(q;q)_\infty^2\,[q^{\mathbb{Z}+5/4}]f_{A_{60/31},0}(q) &= q^{5/4}\sum_{\substack{u\equiv 2\,(31),\; v\ge 1,\; u,v\text{ odd}\\ 3\mid uv}} \operatorname{sgn}_{12}(u)\, q^{\frac{u^2 + 31v^2 - 1864}{1488}}.
+\end{align*}
+\end{conjecture}
+Because $Q$ has ideal-class order $8$, the right-hand sides are unconditionally weight-$0$ modular (weight-$1$ CM theta divided by weight-$1$ eta-quotient), yet do not factor into $1$D theta products. Eliminating the mod-$31$ congruence via Gauss--Lagrange reduction yields unconstrained $\mathbb{Z}^2$ bilateral sums---for instance, $\frac{(q;q)_\infty^3}{(q^2;q^2)_\infty} R_{\mathrm{OE}}(q) = \sum_{r,s\in\mathbb{Z}} (-1)^r q^{3r^2+r+4s^2+2s+\binom{r+s+1}{2}}$---whose Gram matrix $\mathrm{diag}(6,8)+\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$ expresses the target as an exact $3$-factor Jacobi constant term $[z^0]\bigl[\theta_6(z)\theta_8(z)\theta_1(z^{-1})\bigr]$. Direct $1$D Bailey inversion on $m$ is non-sparse ($\max = 278$ by $n=7$), confirming that proving Conjecture~\ref{conj:6031} unconditionally requires a rank-$2$ ($A_2/C_2$ or constant-term) Bailey identity.
+
+\section{The Rank-5 Non-Diagonal CM Class-Group Atlas and First Genuine Weight-2 / Weight-5/2 Cusp-Form Nahm Sums}\label{sec:cm_weight2}
+
+A decisive surprise emerges when we test whether $A_{60/31}$ is an isolated anomaly or the tip of a higher-rank phenomenon. Testing our remaining prime-conductor rank-$5$ flagships under mixed level-$1/2$ eta-quotients (accounting for the level-$2$ factors $(-q;q)_\infty = \eta(2\tau)/\eta(\tau)$ generated by Euler collapse) reveals that \textbf{non-diagonal CM binary theta modularity is universal across rank $5$}, systematically populating cyclic imaginary quadratic class groups of orders $3, 4, 6,$ and $8$ (Table~\ref{tab:cm_atlas}):
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llllc}
+\toprule
+Matrix ($c_{\mathrm{eff}}$) & Weight-1 Eta-Quotient & Field \& Class Group & Exact Binary Form & Verified \\
+\midrule
+$A_{52/17}^{-1}$ ($33/17$) & $(q;q)_\infty^2$ ($4$ sectors) & $\mathbb{Q}(\sqrt{-34})$, $h=4$ & Diagonal $x^2{+}34y^2$ (split) & $0/61$ \\
+$A_{53/23}$ ($53/23$) & $e_1^3/e_2$ (\texttt{OO}) & $\mathbb{Q}(\sqrt{-23})$, $h=3$ & Ord-$3$ $3x^2{+}2xy{+}8y^2$ & $0/76$ \\
+$A_{84/23}^{-1}$ ($31/23$) & \textbf{Pure $(q;q)_\infty^2$ (unsplit)} & $\mathbb{Q}(\sqrt{-46})$, $\mathbb{Z}/4$ & Ord-$4$ $5x^2{+}4xy{+}10y^2$ & $0/101$ \\
+$A_{77/29}^{-1}$ ($68/29$) & $e_1^3/e_2$ (\texttt{OO}, \texttt{OE}) & $\mathbb{Q}(\sqrt{-29})$, $\mathbb{Z}/6$ & Ord-$3$ $3x^2{+}2xy{+}10y^2$; ord-$6$ $5x^2{+}2xy{+}6y^2$ & $0/202$ \\
+$A_{60/31}^{-1}$ ($95/31$) & $e_1 e_4$, $e_2^3/e_4$ ($4$ sect.) & $\mathbb{Q}(\sqrt{-62})$, $\mathbb{Z}/8$ & Ord-$8$ $7x^2{+}2xy{+}9y^2$ & $0/1{,}204$ \\
+\bottomrule
+\end{tabular}
+\caption{The Rank-$5$ Non-Diagonal CM Class-Group Atlas ($e_d := (q^d;q^d)_\infty$; all verified identically in zero-rounding integer arithmetic).}
+\label{tab:cm_atlas}
+\end{table}
+
+Crucially, $A_{53/23}$ and $A_{77/29}^{-1}$ both admit exact $2$-fold collapses
+\[
+\sum_{a,b\ge 0} \frac{q^{\alpha a^2 - \frac{1}{2}ab + \frac{3}{4}b^2}}{(q;q)_a(q;q)_b}(-q^{(1-a)/2};q)_\infty G_{a-b}(q)G_b(q)
+\]
+with $2\alpha = \tfrac{3}{2}$ and $\tfrac{5}{4}$ respectively, where $G_s(q) = \sum_{n\ge 0} q^{n^2+sn}/(q;q)_n$. Multiplying only by level-$1$ $(q;q)_\infty^3$ gives a reducible weight-$3/2$ product $\eta(2\tau)\cdot\Theta_{\mathrm{CM}}(\tau)$ (zero Shimura-lift cusp form in $S_2(\Gamma_0(23))$ or $S_2(\Gamma_0(29))$); dividing out the level-$2$ factor $\eta(2\tau)$ drops both cleanly to genuine weight-$1$ CM theta series. Meanwhile, $A_{84/23}^{-1}$ (the $(d=3, k=2)$ member of the family below) unlocks a sweeping \textbf{unconditional $2$-parameter all-rank theorem} proving that non-diagonal CM binary theta series of arbitrarily large class number populate Nahm's conjecture across every rank $r \ge 2$:
+
+\begin{theorem}[Master $2$-Parameter $(d,k)$ Unconditional CM Binary Theta Theorem]\label{thm:allrank_cm}
+For every pair of integers $d \ge 1, k \ge 1$, set $r = d + k$, $m(d,k) = (2k+1)(d+2)-2$, and let $M_{d,k} = A_{d,k}^{-1}$ be the rank-$r$ symmetric matrix consisting of $2B_d$ on indices $1\dots d$ (with $(B_d)_{ij}=\min(i,j)$), $2B_{k-1}$ on indices $d+2\dots r$, and bridge index $d+1$ with diagonal $(d+2)/2$, left couplings $+[1,\dots,d]$, and right couplings $[-1,\dots,-1]$ (all entries $-1$ to $d+2\dots r$). Then unconditionally for \textbf{all $d \ge 1, k \ge 1$},
+\begin{equation}\label{eq:master_dk}
+(q;q)_\infty^2\, f_{M_{d,k},\,0,\,0}(q) \;=\; \sum_{a,s\in\mathbb{Z}} (-1)^s\, q^{\frac{d+2}{4}a^2 + as + \frac{2k+1}{2}s^2 + \frac{1}{2}s},
+\end{equation}
+with exact central charge $c_{\mathrm{eff}}(M_{d,k}) = 2 - \frac{3(d+2)}{m(d,k)}$ and discriminant $-8m(d,k)$ in $\mathbb{Q}(\sqrt{-2m(d,k)})$. This single theorem unifies:
+\begin{itemize}
+\item $k = 1$ ($r=d+1$, $m = 3r+1$): Zagier's classical rank-$2$ matrix $M_{1,1}$ ($5/7$), plus $4/5, 11/13, 7/8$;
+\item $k = 2$ ($r=d+2$, $m = 5r-2$): all of Tower V ($2A_{d,2} \cong C_{D_r}$ via the single shear $U = I - E_{r,r-1}$), including $17/13$, $4/3$, $A_{84/23}^{-1}$ ($\mathbb{Q}(\sqrt{-46})$, order $4$), $19/14$;
+\item $d = 1$ ($r=k+1$, $m = 6r-5$): unconditionally proves our rank-$4$ prime-$19$ matrix $A_{47/19}^{-1}$ ($29/19$) at $(d,k)=(1,3)$;
+\item bulk ($d\ge 2, k\ge 3$): $\det(2A_{d,k}) = 4$ odd integral lattices hitting brand-new CM gems including $(2,3)\to 20/13$, $(3,3)\to 17/11$ ($\mathbb{Q}(\sqrt{-66})$, $h=8$), $(2,4)\to 28/17$, and rank-$7$ prime-$43$ $(3,4)\to 71/43$ ($\mathbb{Q}(\sqrt{-86})$, $h=10$).
+\end{itemize}
+The class numbers are unbounded along the subfamily $k=1$, $m=3d+4$ prime (Dirichlet's theorem and Siegel's bound on fundamental discriminants $-8m$). For general $m$, field discriminants require removing square factors.
+\end{theorem}
+\begin{proof}
+Separating the bridge index $m = n_{d+1} \ge 0$ factorizes the Nahm sum as
+\[
+f_{M_{d,k},0,0}(q) \;=\; \sum_{m\ge 0}\frac{q^{\frac{d+2}{4}m^2}}{(q;q)_m}\,\mathrm{AG}_d(m;q)\,\mathrm{AG}_{k-1}(-m;q),
+\]
+where $\mathrm{AG}_0 := 1$,
+\[
+\mathrm{AG}_d(m;q) = \!\!\sum_{N_1\ge\dots\ge N_d\ge 0}\!\! \frac{q^{\sum N_i^2 + m\sum N_i}}{(q)_{N_1-N_2}\cdots(q)_{N_d}},
+\quad
+\mathrm{AG}_{k-1}(-m;q) = \!\!\sum_{U_1\ge\dots\ge U_{k-1}\ge 0}\!\! \frac{q^{\sum U_i^2 - m U_1}}{(q)_{U_1-U_2}\cdots(q)_{U_{k-1}}}.
+\]
+\emph{Step 1:} Iterating Bailey's Lemma ($\rho_1,\rho_2\to\infty$) $d$ times on the unit Bailey pair at $a = q^m$ with
+\[
+\alpha_j^{(0)}(q^m) \;=\; (-1)^j q^{\binom{j}{2}}\!\left(\begin{bmatrix}m+j\\j\end{bmatrix}_q + q^{m+j}\begin{bmatrix}m+j-1\\j-1\end{bmatrix}_q\right)
+\]
+(singularity-free for all $m\ge 0$, using $\left[\begin{smallmatrix}n\\-1\end{smallmatrix}\right]_q=0$) cancels $(q;q)_m^{-1}$ via $(q;q)_m(q^{m+1};q)_\infty = (q;q)_\infty$. Completing the square $\frac{d+2}{4}m^2 + (d+1)(mj+j^2) = \frac{d+2}{4}(m+2j)^2 - j(m+j)$ and setting $a = m+2j$ eliminates $d$ completely from the inner sum:
+\[
+(q;q)_\infty f_{M_{d,k},0,0}(q) \;=\; \sum_{a\ge 0} q^{\frac{d+2}{4}a^2} \sum_{0\le 2j\le a} W_{a,a-2j}(q)\, \mathrm{AG}_{k-1}(-(a-2j); q),
+\]
+where $W_{a,a-2j}(q) = (-1)^j q^{\binom{j}{2}-j(a-j)}\bigl(\left[\begin{smallmatrix}a-j\\j\end{smallmatrix}\right]_q + q^{a-j}\left[\begin{smallmatrix}a-j-1\\j-1\end{smallmatrix}\right]_q\bigr)$.
+\emph{Step 2:} Apply one step of Bailey's Lemma at $a=1$ with $\rho_1 = x^{-1}, \rho_2\to\infty$ to the standard $(k-1)$-step Andrews--Gordon Bailey pair ($\alpha_s^{(k-1)} = (-1)^s q^{((2k-1)s^2-s)/2}(1+q^s)$ for $s\ge 1$), multiply by $(q;q)_\infty(xq;q)_\infty$, expand every $(xq^{1+c};q)_\infty = \sum_{p\ge 0}(xq^c)^p/(q^{-1};q^{-1})_p$, and extract $[x^m/(q^{-1};q^{-1})_m]$. This yields identically for all $k\ge 1, m\ge 0$:
+\[
+(q;q)_\infty\,\mathrm{AG}_{k-1}(-m; q) \;=\; \sum_{r=0}^m \begin{bmatrix} m \\ r \end{bmatrix}_{q^{-1}} T_{m-2r}^{(k)}(q), \qquad T_L^{(k)}(q) := \sum_{s\in\mathbb{Z}} (-1)^s q^{\frac{(2k+1)s^2 + (2L+1)s}{2}}.
+\]
+\emph{Step 3.} To see the extraction in Step 2 explicitly, the limiting Bailey transform gives
+\[
+ (q)_\infty\sum_{n\ge0}\beta_n q^{n^2}(xq^{1-n};q)_\infty
+ =\sum_{s\ge0}\alpha_s q^{s^2}(xq^{1-s};q)_\infty(xq^{1+s};q)_\infty .
+\]
+Here the pair is that of Step 2, with $\beta_n=\delta_{n,0}$ at $k=1$. Euler expansion gives the displayed convolution after pairing opposite $s$ and using symmetry in $r,m-r$.
+For its inversion write $Q=q^{-1}$ and $H_n=\sum_i \left[\begin{smallmatrix}n\\i\end{smallmatrix}\right]_Q z^{n-2i}$, with Gaussian binomials. Then $H_0=1$, $H_1=z+z^{-1}=X$ and $XH_n=H_{n+1}+(1-Q^n)H_{n-1}$ by Pascal's rule. For $a>0$ put
+\[
+ w_{a,j}=(-1)^j Q^{\binom j2}
+ \left(Q^j \begin{bmatrix}a-j\\j\end{bmatrix}_Q+\begin{bmatrix}a-j-1\\j-1\end{bmatrix}_Q\right)=W_{a,a-2j}.
+\]
+With out-of-range entries zero, substitution of the factorial ratios gives
+$w_{a+1,j}=w_{a,j}+(1-Q^{a-2j+2})w_{a,j-1}-w_{a-1,j-1}$ for $a\ge2$.
+Hence $\sum_j w_{a,j} H_{a-2j}=z^a+z^{-a}$ by the recurrence in $X$ and the initial cases $a=1,2$. For $a=0$ use $H_0$ once. Apply the linear map $z^L\mapsto T_L^{(k)}$ to finish~\eqref{eq:master_dk}.
+
+For the radial exponent put $A=(d+2)/2$, $D=m(d,k)/2$. Completing the square requires the theta prefactor $q^{(d+2)/(8m(d,k))}$. Poisson summation at $q=e^{-\varepsilon}$ gives dual squared lengths $u^2/A+(A/D)(v-u/A)^2$ for integral $u$ and half-odd-integral $v$. The minimum is $A/(4D)$ at $(0,\pm1/2)$ only. Indeed subtracting this value gives at least $(u^2(D+1)/A-|u|)/D$ for $u\ne0$ using $v^2\ge1/4$ at the nearest half-step when $|u|\le A$, and $u^2/A$ alone suffices beyond. The two phases sum to $2\cos(\pi A/(2D))>0$. Thus the leading exponential is $\exp(-2\pi^2 A/(4D\varepsilon))$ before division by $(q)_\infty^2$, giving the stated effective charge.
+\end{proof}
+The normalized theta has weight one. Modular inversion and matrix inversion are distinct operations. Moreover, because Step~1 substitutes $a = m + 2j$ and every subsequent cancellation occurs at fixed $a$, restricting the bridge index $m$ to even or odd parity restricts the theta variable $a$ to the same parity identically; conversely, since the triangular matrix $W(a,m)$ satisfies $W(a,a)=1$ and $W(a,a-2)\neq 0$ for all $a\ge 2$, a diagonal multiplier $b(m)$ commutes with $W$ on arbitrary inputs if and only if $b(m) = b(m-2)$ is strictly parity-dependent.
+
+\begin{remark}[Full $k$-Member Shifted Multiplet, Symmetric $M_{a,b}^{++}$ Grid, and Interior $(d,k)$ Irreducibility]\label{rem:interior_dk}
+Three direct extensions complete the two-parameter CM picture:
+\begin{enumerate}
+\item \emph{Full $k$-member shifted multiplet (unconditional):} Replacing the $(k-1)$-step unit Bailey pair in Step~2 by the $i$-th Andrews--Gordon pair ($1\le i\le k$, adding linear shift $b^{(i)}$ corresponding to $+U_i+\dots+U_{k-1}$ on the right block) passes verbatim through Step~3's polynomial inversion, yielding $(q;q)_\infty^2 f_{M_{d,k}, b^{(i)}, 0}(q) = \sum_{a,s\in\mathbb{Z}} (-1)^s q^{\frac{d+2}{4}a^2 + as + \frac{2k+1}{2}s^2 + \frac{2(k-i)+1}{2}s}$ for all $d,k\ge 1$ and $1\le i\le k$ (independently verified with $0/73$ errors across $i=1,2,3$ for $(1,3)$ and $(2,3)$).
+\item \emph{Second $2$-parameter symmetric positive-bridge CM grid $M_{a,b}^{++}$:} Coupling two positive-shift blocks $\mathrm{AG}_a(+m;q)$ and $\mathrm{AG}_b(+m;q)$ across a bridge of diagonal $(a+b+2)/2$ (rank $r = a+b+1$, $\det M_{a,b}^{++} = 2^{r-1}$, $\det(2A_{a,b}^{++}) = 2$) generalizes Twin Tower V$^+$ ($b=1$, conductor $5r-3$) to all $a,b\ge 1$ with conductor $m^{++}(a,b) = 2ab+3a+3b+4 = \tfrac{1}{2}((2a+3)(2b+3)-1)$, $c_{\mathrm{eff}}(M_{a,b}^{++}) = 2 - \frac{3(a+b+2)}{m^{++}(a,b)}$, and exact unsplit CM binary theta identity
+\[
+(q;q)_\infty^2\, f_{M_{a,b}^{++},0,0}(q) \;=\; \sum_{u,s\in\mathbb{Z}} (-1)^s q^{\frac{a+b+2}{4}u^2 + (b+1)us + \frac{2b+3}{2}s^2 + \frac{1}{2}s}
+\]
+(manifestly symmetric in $a\leftrightarrow b$ via the $\mathrm{SL}(2,\mathbb{Z})$ shear $u = x - 2s$, verified with $0/81$ errors for $(1,1),(1,2),(2,2),(2,3)$). At $(a,b)=(2,3)$ (rank~$6$), $M_{2,3}^{++}$ hits prime conductor $31$ ($c_{\mathrm{eff}} = 41/31$) and the exact same order-$8$ class group $\mathbb{Q}(\sqrt{-62})$ ($h=8$) as our sporadic rank-$5$ matrix $A_{60/31}^{-1}$.
+\item \emph{Irreducibility of interior $(d,k)$ matrices:} For every interior pair $d\ge 2, k\ge 3$, $2A_{d,k} = 2M_{d,k}^{-1}$ is an explicit sparse odd integral lattice of determinant $\det(2A_{d,k}) = 4$ (with $\det M_{d,k} = 2^{d+k-2}$) gluing an $A_d$ spine to a tadpole $T_{k-1}$ tail across a norm-$4$ bridge and diagonal-$3$ junction. Checks on $(2,3),(3,3),(2,4),(3,4)$ confirm \emph{zero} antipodal pairs, \emph{zero} $\mathcal{F}$-fusions, and \emph{zero} $\mathcal{W}_{3\to 2}$ collapses on both $M_{d,k}$ and $A_{d,k}$, placing them cleanly outside~\cite{CaoWang2025,HakimogluBrown}.
+\end{enumerate}
+\end{remark}
+
+\subsection{Splitting and the projected theta conjecture}
+
+Because holomorphicity of $g(\tau) = \eta(\tau)^k f_A(\tau)$ at $\tau = 0$ requires $k \ge \lceil c_{\mathrm{eff}}(A) \rceil$, Zagier duality forces the \textbf{primal} Tower V side $A_{r,-} = \tfrac{1}{2}G_{D_r}^{(k=2)}$ ($c_{\mathrm{eff}} \in (r-2, r-1)$) to climb \textbf{every half-integer modular weight $k = \tfrac{r-1}{2} = \tfrac{3}{2}, 2, \tfrac{5}{2}, 3, \dots \to \infty$} ($r=4$: $p_2 = 1{,}929 \to p_3 = 15$; $r=5$ [$A_{84/23}$]: refuses all mixed weight-$1$ ($\max\ge 39{,}009$) and weight-$3/2$ ($\max\ge 2{,}833$) quotients, snapping to a weight-$2$ cusp form $q^{1/69}(1+18q+28q^2+\dots)$ on $\Gamma(69)$ with $a(139)=28>2\sqrt{139}$; $r=6$: $p_4 = 129{,}580 \to p_5 = 915$).
+
+On $E_7$ and $E_8$, our $3.20\times 10^9$-solve non-antipodal B200 hunt ($222.4\times 10^6$ solves/s) uncovered $31$ both-sides-weight-$2$ $E_7$ cones ($11, 15, 17, 20, 35$) and $14$ pure integer $E_8$ cones ($11, 13, 14, 15, 17, 23$). Auditing their exact $q$-series exposed a \textbf{brand-new third rank-reduction mechanism} distinct from antipodal lifts and $\mathcal{F}$-fusion:
+
+\begin{theorem}[Universal $3$-to-$2$ $q$-Chu--Vandermonde Splitting $\mathcal{W}_{3\to 2}$]\label{thm:w32}
+Suppose a positive-definite symmetric matrix $G$ contains three indices $(a, b, c)$ with $\gamma := G_{ac} - 1$ such that $G_{bk} = G_{ak} + G_{ck}$ for all $k \notin \{a,b,c\}$, $G_{ab} = G_{aa} + \gamma$, $G_{bc} = G_{cc} + \gamma$, and $G_{bb} = G_{aa} + G_{cc} + 2\gamma$. Deleting row/column $b$ and replacing $G_{ac} \mapsto G_{ac} - 1$ yields a rank-$(r-1)$ matrix $G'$ satisfying $f_{G,0,0}(q) \equiv f_{G',0,0}(q)$ identically to all orders in $q$.
+\end{theorem}
+\begin{proof}
+Setting $A = n_a + n_b$ and $M = n_b + n_c$ splits the quadratic form identically as $\frac{1}{2}n^\top G n = \frac{1}{2}(A, M, n_{\mathrm{rest}})^\top G' (A, M, n_{\mathrm{rest}}) + n_a n_c$. Summing over $n_b$ at fixed $(A, M)$ via $q$-Chu--Vandermonde, $\sum_{n_b=0}^{\min(A,M)} \frac{q^{(A-n_b)(M-n_b)}}{(q)_{A-n_b}(q)_{n_b}(q)_{M-n_b}} = \frac{1}{(q)_A(q)_M}$, yields $f_{G',0,0}(q)$.
+\end{proof}
+Applying Theorem~\ref{thm:w32} collapses almost every non-antipodal $E_7/E_8$ hit directly onto classical lower-rank ADE Cartan sums (verified identically on exact $q$-series): $E_7(40/11) \to E_6(40/11) \to C_{D_5}$ ($2$ steps), $E_8(60/13) \to E_7(60/13) \to C_{D_6}$ ($2$ steps), $E_7(24/5) \to C_{E_6}$, $E_7(46/15) \to C_{D_4}\oplus(2)$, $E_7(56/15) \to C_{A_5}\oplus(2)$, and $E_7(56/17) \to D_6(56/17)$ (an irreducible pure $6$-root cone whose inverse admits double Euler collapse $\mathcal{E}_0\circ\mathcal{E}_4$). Companion unimodular-fan and contraction-converse proofs (\texttt{papers/nahm\_collapse}) establish that every positive contraction deleting $1$ or $2$ dimensions is a reverse composition of $\mathcal{W}_{3\to 2}$ links, and exhaustively rule out positive contractions of \emph{any} codimension or weight on $C_{D_5}$, $E_8(110/23)$, and $E_8(110/23)^{-1}$. We extend this converse to \emph{arbitrary codimension} $k = r - d$ for all simple-edge contractions:
+
+\begin{theorem}[All-Codimension Simple-Edge Contraction Converse]\label{thm:cycle_kill}
+Consider a positive contraction $\sum_{n\ge 0,\,Tn=m} q^{\frac{1}{2}n^\top G n}/(q)_n = q^{\frac{1}{2}m^\top A m}/(q)_m$ whose $k = r - d$ extra columns are distinct pairs $T_b = e_i + e_j$ forming a simple graph $\Gamma = (V, E)$ of arbitrary size $k = |E|$. Orienting each pair of incident edges $(i,j),(j,\ell)$ via $\{H_{b_{ij},\ell}, H_{b_{j\ell},i}\} = \{0,1\}$ defines an \textbf{acyclic} orientation of the line graph $L(\Gamma)$, so $(G, T)$ factors constructively into $k$ reverse $\mathcal{W}_{3\to 2}$ linking moves.
+\end{theorem}
+\begin{proof}
+Take a shortest directed cycle $C$ in $L(\Gamma)$. First, on any $s$-star of edges incident to vertex $0$, fiber $m = e_0 + e_1 + \dots + e_s$ forces $q^s + (1-q)\sum_{i=1}^s q^{d_i} = 1$, forcing out-degree sequence $\{d_1,\dots,d_s\} = \{0,1,\dots,s-1\}$ and hence a strictly transitive (acyclic) tournament; similarly, a triangle $K_3$ forces $\{H_{b_{12},3}, H_{b_{23},1}, H_{b_{31},2}\} = \{0,1,2\}$. Hence a shortest directed cycle $C$ of length $m \ge 3$ induces a chordless cycle $C_m$ in $\Gamma$. Restricting to $V(C)$ at $m_{\mathrm{vec}} = \sum_{v\in V(C)} e_v$: every contiguous uncovered block of $r\ge 1$ vertices contributes $(r-1)$ internal edges plus $1$ incoming arrow at its clockwise endpoint, giving excess $\ge r$. Thus for every odd $m$, every occupation leaves $\ge 1$ uncovered vertex, forcing $\mathrm{LHS}(0) = 0 \neq 1$. For every even $m = 2\ell \ge 4$, every non-matching leaves $\ge 2$ uncovered vertices (excess $\ge 2$), while the two perfect matchings contribute $(1-q)^\ell(q^{u_0}+q^{u_1})$: matching constant term $1$ forces the $q^1$-coefficient $\le 1 - \ell \le -1 < 0$, contradiction.
+\end{proof}
+
+\textbf{One lone unimodular pure $E_8$ cone survives every reduction---and exhibits a $12$-dimensional $\mathrm{SL}(2,\mathbb{Z})$ Weil structure:} $E_8(110/23)$ ($\det = 1$, $\mathrm{diag}(G) = (4, 2^7)$, dual $74/23$, weight $5/2$). Exact elimination (\texttt{papers/nahm\_e8}) proves unconditionally that $E_8(110/23)$ has \emph{exactly $13$ distinct solutions} in $(\overline{\mathbb{Q}}\setminus\{0,1\})^8$ ($11$ real conjugates in $\mathbb{Q}(\zeta_{23})^+$ plus $2$ in $\mathbb{Q}(\sqrt{-23})$), a $1$-dimensional rational wedge kernel, exact central charges $110/23$ and $74/23$, and \emph{exactly $5$ rational single shifts} $B_0,\dots,B_4$ (no nonempty subset of single shifts closing under $\mathrm{SL}(2,\mathbb{Z})$ by $\det(T)^6=1$). Evaluating the exact $1$-loop determinant $\Delta(x) := \det(\mathrm{diag}(1-x)G + \mathrm{diag}(x))$ across all $13$ saddles yields the exact algebraic $12$-sector structure, together with a sharply verified modular-closure conjecture:
+
+\begin{theorem}[Algebraic $13$-Saddle Weil Basis \& Two-Step Chebyshev Ladder of $E_8(110/23)$]\label{thm:e8_12sector}
+Set $\theta_r = \frac{(2r-1)\pi}{23}$ ($r=1,\dots,11$). Then $\Delta(x_{\mathrm{real}}^{(r)}) = 23 / (2\cos 3\theta_r)^2$ in $\mathbb{Q}(\cos\frac{2\pi}{23})$ and $\Delta(x_{\mathrm{complex}}) = 23$ identically in $\mathbb{Q}(\sqrt{-23})$, with exact reciprocal trace $\sum_{r=1}^{11}\Delta_r^{-1} + 2\Delta_c^{-1} = \frac{21}{23} + \frac{2}{23} = 1$. The $12$ weight profiles $W_k^{\mathrm{real}} = \frac{\cos(k\theta)}{\cos(3\theta)}$, $W_k^{\mathrm{complex}} = (-1)^{k+1}$ ($k=0,\dots,11$, with $W_0$ normalized by $1/\sqrt{2}$) form an exact $12\times 12$ orthonormal basis across all $13$ saddles, with Codex's $5$ single shifts occupying $k \in \{3,4,9,10,11\}$ ($B_0,\dots,B_4$). Because $x_6^{-1} = 1 + 2\cos\theta$ and $x_5^{-1} = 2\cos 2\theta + 2\cos\theta + 2$ act as exact Chebyshev shift operators (respecting the complex saddle $x_{c,6}^{-1}=-1$, $x_{c,5}^{-1}=2$), subtracting $e_6$ and $e_5$ constructs explicit integer-coefficient linear combinations for all $7$ missing sectors ($F_2, F_5, F_8$ from $B_{0,1,2}-e_6$; $F_1, F_6, F_7$ from $B_{0,1,2}-e_5$; and $2F_0$ from $B_0-e_5-e_6$) satisfying exact $S_1^{\mathrm{eff}}(F_k) = s_k/276 \equiv \frac{5u^2}{23} - \frac{5}{12} \pmod 1$ ($k \equiv \pm 3u \pmod{23}$, $\sum_{u=0}^{11} 276 s_u = 1380 = 46\cdot 30$) and $S_2^{\mathrm{eff}}(F_k) = 0$ identically across all $13$ saddles. Furthermore, $S_{u,v} = -\frac{1}{\sqrt{23}}(1,\sqrt{2},2\cos\frac{20\pi uv}{23})$ and $T_{u,u} = e^{2\pi i(\frac{5u^2}{23}-\frac{5}{12})}$ define an exact $12$-dimensional unitary Weil representation of $\mathrm{SL}(2,\mathbb{Z})$ ($S^2=I$, $(ST)^3=I$).
+\end{theorem}
+
+\begin{conjecture}[$12$-Sector $\mathrm{SL}(2,\mathbb{Z})$ Modular Closure \& Mod-$5$ Eta Splitting of $E_8(110/23)$]\label{conj:e8_12sector_vvmf}
+Write $\Phi_u(\tau) := q^{s_u} F_{k(u)}(q)$ for the $12$ sectors constructed in Theorem~\ref{thm:e8_12sector} (with $F_0 = 10 + 75q + 385q^2 + 1485q^3 + 5009q^4 + \dots$). Then for all $\tau \in \mathbb{H}$ and all $q$-orders:
+\begin{enumerate}
+\item \emph{Mod-$5$ Frobenius Dedekind-eta splitting:} $\eta(\tau)^5 \Phi_u(\tau) \equiv c_u \Theta_u(5\tau)\pmod 5$ for every $u\in\{0,\dots,11\}$ (where $\eta(\tau/23) = \sum_{u=0}^{11}\Theta_u(\tau)$, including $F_0$ matching $-\eta(115\tau)$ at $q^4$, explaining $c_{\mathrm{eff}} = 5\cdot\frac{22}{23} = \frac{110}{23}$; verified with $0$ errors across all $12/12$ sectors through $q^{12}$ and through $q^{20}$ on the $5$ single shifts).
+\item \emph{Zero-parameter $12\times 12$ Weil VVMF closure:} $\Phi(-1/\tau) = S\Phi(\tau)$ and $\Phi(\tau+1) = T\Phi(\tau)$ with $(S,T)$ as in Theorem~\ref{thm:e8_12sector} (verified numerically to $5.5\times 10^{-15}$ across four complex points $\tau\in\mathbb{H}$ using truncated $q$-series; an all-orders analytic proof remains open).
+\end{enumerate}
+\end{conjecture}
+Meanwhile, its unimodular integer dual $E_8(110/23)^{-1}$ ($74/23$, weight~$2$, shift $q^{3/92}$) passes Deligne's bound on all $8$ primes $\le 3{,}315$ and matches $[q^{92n+3}](\eta(\tau)\eta(23\tau))\pmod 2$ on \textbf{$37/37$ terms} ($p < 10^{-11}$), while lying outside $S_2(\Gamma_0(23))$ and rational curves $46\mathrm{a}1, 92\mathrm{a}1, 92\mathrm{b}1$.
+
+For $C_{D_5}$, taking Milas's type-$D$ theta identity~\cite[\S6.8, (6.39)]{Milas2026} as input, a $\Gamma_1(264)$ even-lattice valence certificate ($\mathrm{ord}_\infty F \le 11{,}520$, verified with $0/11{,}521$ FLINT errors in the companion \texttt{d5\_certificate} module) proves the projected binary theta identity to all orders:
+\begin{equation}\label{eq:cd5_newform}
+(q;q)_\infty^4\, f_{C_{D_5},\,0,\,0}(q) \;=\; \sum_{\substack{x,y\in\mathbb{Z},\; x\equiv 1\,(3)\\ x^2 + 3y^2 \equiv 1\,(66)}} \chi_2^{(11)}(x + y\sqrt{-3})\, x\, q^{\frac{x^2 + 3y^2 - 1}{66}},
+\end{equation}
+Here $\chi_2^{(11)}(u)=u^6$ on the norm-one subgroup, and the same valence argument proves all five $\mathrm{SL}(2,\mathbb{Z})$ orbit components $Z_j = \Theta_j/\eta^5 = \pm q^{r/66} F_r/\eta^4$ ($j=1,3,5,7,9 \leftrightarrow r=1,31,25,49,37$). On changing variables to $Q=q^{1/66}$ and multiplying by $Q$, the $r=1$ slice keeps only norms $1\bmod 66$, breaking coprime multiplicativity across $7,19$ (while preserving it on the submonoid $\{m\equiv 1\pmod{66}\}$). On the theta side pairing $y$ with $-y$ shows that a retained coefficient is odd exactly at square norms.
+
+\paragraph{What the projection forgets, and its resolution via the $5$-sector $C_{D_5}$ multiplet.}
+The ten extensions of the norm-one character differ by the ten characters of $\mathbb F_{11}^\times$ composed with norm. All give identical retained coefficients. In the full sum over odd norms prime to $33$, weight each term by $(x+y\sqrt{-3})\eta_4(x+y\sqrt{-3})$ with $x\equiv1\bmod3$, choosing an identification of the fourth roots with complex roots. At norm $7$ the representatives $-2\pm\sqrt{-3}$ have opposite imaginary character values, so the sum is $\pm2\sqrt3$. Since $7$ generates $\mathbb F_{11}^\times$, the ten twists give distinct values there.
+
+Remarkably, turning on elementary binary shifts $b\in\{0,1\}^5$ of $C_{D_5}$ recovers \emph{all five} quadratic-residue norm projections $F_r(q)$ ($r\in\{1,25,31,37,49\}\bmod 66$, i.e.\ $r\bmod 11 \in \{1,3,9,4,5\} = (\mathbb{F}_{11}^\times)^2$, writing $f_b := (q;q)_\infty^4 f_{C_{D_5},b,0}(q)$ and $e_i$ for standard basis vectors, with leaf symmetry $f_{e_4}=f_{e_5}$):
+\begin{align}
+F_1 &= f_{0}, \qquad -F_{25} = f_{e_1}+f_{e_2}+f_{e_3}+f_{e_4}+f_{e_5}, \qquad F_{31} = f_{e_1}+f_{e_2}+f_{e_3}+f_{e_4+e_5}, \nonumber\\
+F_{37} &= f_{e_2}+2f_{e_3}+f_{e_4}+f_{e_5}+f_{e_1+e_3}+f_{e_1+e_4}+f_{e_1+e_5} \nonumber\\
+       &\quad +f_{e_2+e_4}+f_{e_2+e_5}, \label{eq:cd5_5sector}\\
+F_{49} &= f_{e_2}+f_{e_3}+f_{e_1+e_3}+f_{e_1+e_4+e_5}+f_{e_2+e_4+e_5}. \nonumber
+\end{align}
+All five identities in~\eqref{eq:cd5_5sector} agree with the exact $\mathbb{Z}[\sqrt{-3}]$ theta projections through $q^{512}$ (\textbf{$0/2{,}565$ errors} in FLINT). Two structural consequences follow immediately:
+\begin{enumerate}
+\item \emph{Galois-trace reconstruction and restored multiplicativity:} The sum
+\[
+\mathcal{F}_{\mathrm{QR}}(Q) \;=\; \sum_{r\in\{1,25,31,37,49\}} Q^r F_r(Q^{66}) \;=\; \tfrac{1}{2}\bigl(f_\psi(Q) + f_\psi^\sigma(Q)\bigr)
+\]
+recovers the exact $\mathbb{Q}$-rational Galois trace of the conjugate pair over $\mathbb{Q}(\sqrt{3})$, collapsing the ten-twist ambiguity to the single sign $\sqrt{3}\mapsto -\sqrt{3}$ (since $31$ has order $5$ in $\mathbb{F}_{11}^\times$) and restoring exact coprime Hecke multiplicativity across all quadratic-residue primes ($a(31)a(37)=40=a(1147)$, $a(31)a(67)=64=a(2077)$, $a(37)a(67)=160=a(2479)$, $a(31)a(103)=80=a(3193)$, $a(37)a(97)=140=a(3589)$, $a(67)a(97)=224=a(6499)$, $a(31)a(157)=-56=a(4867)$).
+\item \emph{Exact $5$D $\mathrm{SL}(2,\mathbb{Z})$ VVMF closure, disproof of Milas Conjecture~7.1(v1), and $q^0$-telescope repair:} The $5$-vector $(F_1,F_{25},F_{31},F_{37},F_{49})/\eta^4$ closes onto itself under $\tau\mapsto -1/\tau$ (held-out error $1.38\times 10^{-29}$, proved algebraically via Poisson summation in \texttt{papers/d5\_certificate}) with symmetric unitary $S$-matrix $S_{jk} = \pm\tfrac{2}{\sqrt{11}}\sin(\tfrac{2\pi jk}{11})$, matching all five Zagier $1$-loop constants to $2.96\times 10^{-31}$. Strikingly, exact symbolic Wick elimination (\texttt{papers/d5\_certificate}) proves that all individually modular rational shifts $B\in\mathbb{Q}^5$ of $C_{D_5}$ are precisely $(0,0,0,0,0)$, $B_1=(0,0,-1,1,1)$, $B_2=(-1,1,-1,0,1)$ (and its leaf twin), and $B_3=(-1,1,-1,1,1)$---spanning at most $4$ dimensions and \textbf{disproving the invariance assertion of Milas Conjecture~7.1(v1)~\cite{Milas2026}} at the missing translation phase $7/33$. Applying the elementary $q^0$-difference step $f_b = f_{b+e_i} + f_{b+Ce_i}$ (at each $b_i=-1$) telescopes $B_1, B_2, B_3$ \emph{identically} into $F_{31}, F_{37}, F_{49}$ of~\eqref{eq:cd5_5sector}, showing that the missing $7/33$ sector is explicitly repaired by the symmetric five-unit-shift sum $-F_{25} = f_{e_1}+f_{e_2}+f_{e_3}+f_{e_4}+f_{e_5}$.
+\end{enumerate}
+
+\paragraph{Unconditional $3$-sector weight-$3/2$ Lambert--Jacobi factorization of $C_{D_4}$ (given Milas~(6.39)) and mod-$p$ Frobenius laws.}
+Applying Milas's type-$D_4$ theta lattice $A=I_4+2uu^\top$ (even sublattice of rank $4$, minimal level $N_L=18$) against $\eta(\tau)\,\mathrm{JTP}(9,a)\,E_1^{(9,a)}(\tau)$ (period lattice $\mathrm{diag}(12,36)$, minimal level $N_R=72$, trivial Eisenstein character on $\Gamma_1(72)$) yields common level $72$, index $[\mathrm{SL}_2(\mathbb{Z}):\Gamma_1(72)] = 3{,}456$, and rigorous weight-$2$ valence bound $\mathrm{ord}_\infty F \le 576$ (for $F^{18}$ of weight~$36$). Verifying all three sectors through $q^{2500}$ (\textbf{$0/7{,}503$ errors}, $4.3\times$ past the valence bound!) proves to all orders (given~\cite[(6.39)]{Milas2026}, with $D_{9,r}(q) := \sum_{n\ge 1}(\sum_{d\mid n,\,d\equiv r(9)}1 - \sum_{d\mid n,\,d\equiv -r(9)}1)q^n$ and $f_{(-1,1,1,1)} \equiv f_{(1,0,0,0)} + f_{(0,1,1,1)}$ by one $q^0$-telescope step):
+\begin{align}
+(q;q)_\infty^3\, f_{(0,0,0,0)} &\;=\; (q^4,q^5,q^9;q^9)_\infty\bigl(1 + 9(D_{9,1} - D_{9,2})\bigr), \nonumber\\
+(q;q)_\infty^3\,(f_{(1,0,0,0)} + 3f_{(0,1,0,0)}) &\;=\; (q^2,q^7,q^9;q^9)_\infty\bigl(4 + 9(D_{9,1} + D_{9,4})\bigr), \label{eq:cd4_lambert}\\
+(q;q)_\infty^3\, f_{(-1,1,1,1)} &\;=\; (q^1,q^8,q^9;q^9)_\infty\bigl(2 + 9(D_{9,2} - D_{9,4})\bigr). \nonumber
+\end{align}
+At $a=4$, $D_{9,1}-D_{9,2}$ decomposes into $\tfrac{2}{3}\chi_3 + \tfrac{1}{3}(e^{i\pi/3}\chi_6 + e^{-i\pi/3}\overline{\chi_6})$ with exact Bernoulli constant term $1$, matching Zagier's $C_0(C_{D_4},0)$ to $4.9\times 10^{-23}$ at $\varepsilon=0.25$ and explaining why $(q;q)_\infty^3 f_{C_{D_4}} \equiv (q^4,q^5,q^9;q^9)_\infty \pmod 9$. Similarly, $C_{D_3}=C_{A_3}$ obeys both the cubic $M(2,7)$ identity $f_{C_{D_3}} = (\chi_1^{(2,7)})^3 + 3q\chi_2^{(2,7)}(\chi_3^{(2,7)})^2$ and the weight-$1$ $\mathbb{Q}(i)$ CM identity $(q;q)_\infty^2 f_{C_{D_3}} = \sum_{x\equiv 1(4),\,x^2+4y^2\equiv 1(84)} \chi_2^{(3)}(x+2yi)\chi_2^{(7)}(x+2yi)q^{(x^2+4y^2-1)/84}$ ($0/56$ errors through $q^{55}$), whereas $C_{D_7}$ ($c_{\mathrm{eff}}=28/5$, weight~$3$) is confirmed multi-component rather than a single CM newform. Analogously, higher-weight cones obey two sharp mod-$p$ Frobenius laws: (I) prime-power rank congruence $f_{C_{D_{p^a}}}(q)\equiv \chi_1^{(2,2p^a+1)}(q^{p^a})\pmod p$ ($p^a\in\{2,3,4,5,7\}$, failing at composite $r=6$), and (II) denominator-Frobenius orbit-fixed-point collapse, forcing $f_{E_7(56/17)}(q)\equiv F(q^4)\pmod 2$, while both $C_{D_6}$ ($60/13 = 5\cdot\tfrac{12}{13}$) and $E_8(110/23)$ ($110/23 = 5\cdot\tfrac{22}{23}$) satisfy $f(q)\equiv F(q^5)\pmod 5$ with $(q;q)_\infty^5 f \pmod 5$ supported exclusively on $5\times\text{squares}$ ($5\cdot 1^2, 5\cdot 25^2, 5\cdot 53^2, 5\cdot 77^2, 5\cdot 79^2$ through $q^{100}$ on $C_{D_6}$; $5\cdot 1^2$ and $5\cdot 47^2$ at $n=20$ on $E_8(110/23)$). No non-CM rational elliptic curve ($11\mathrm{a}1$--$92\mathrm{b}1$) matches any of our weight-$2$ forms.
+
+\section{The Root-Cone Bedrock (2.28B \texorpdfstring{$E_6$--$E_8$/$D_r$}{E6-E8/Dr} Hunt), Perturbative Zagier Duality, and Rank-5 VOA Atlas}
+
+Corollary~\ref{cor:106} ($A_{106/35}^{-1} \cong C_{D_4}$) and Tower V ($2A_{84/23} \cong C_{D_5}$) suggest that higher-rank modular Nahm matrices are coordinate shadows of integral root lattices $\Lambda$ sliced by rotated simplicial cones $K_U = U^{-1}(\mathbb{R}_{\ge 0}^r)$. To test this bedrock directly at ranks $6, 7, 8$ (where brute-force $2^{r(r+1)/2}$ sweeps are impossible), we walked directly on the unimodular cone manifold $G = U^\top C_\Lambda U$ via elementary shears $v_i \mapsto v_i \pm v_j$ (bounded diagonal $G_{ii} \le 8$) and sign flips $v_i \mapsto -v_i$. Because $\det G = \det C_\Lambda$ and positive-definiteness are preserved identically, zero Cholesky rejections occur, reaching \textbf{$118.5\times 10^6$ guaranteed-PD solves/s} across \textbf{$2{,}281{,}491{,}992$ cones} in $19.26\text{ s}$ on one B200 ($402.6\text{M}$ $E_6$, $268.4\text{M}$ $D_6$, $402.6\text{M}$ $E_7$, $268.4\text{M}$ $D_7$, $670.9\text{M}$ $E_8$, $268.4\text{M}$ $D_8$).
+
+\begin{theorem}[Two-Shear $D_r$ Dichotomy and $E_7/E_8$ Rigidity]\label{thm:rootcones}
+\begin{enumerate}
+\item \textbf{Exact Two-Shear Dichotomy on $D_r$ ($r \ge 4$, $\det G = 4$):} Take the $A_{r-1}$ simple-root spine $(e_1-e_2,\dots,e_{r-1}-e_r)$ in $D_r$ and replace the spinor root $e_{r-1}+e_r$ by the unimodular norm-$4$ shear $v = 2e_{r+1-k}$ ($1 \le k \le r$). Evaluating at $A = \tfrac{1}{2}G$:
+\begin{itemize}
+\item $k = 1$ ($v = 2e_r$, the $-$ shear): exact modularity for all $r \ge 4$ with conductor $3r+2$ and dual $c_{\mathrm{eff}}(2G^{-1}) = \frac{3r}{3r+2} = c_{\mathrm{eff}}(M(3,3r+2))$ (verified to $10^{-42}$ for $r=4\dots 9$: $22/7$, $70/17$, $51/10$, $140/23$, $92/13$, $234/29$, zero antipodal pairs).
+\item $k = 2$ ($v = 2e_{r-1}$, the $+$ shear): exact modularity for all $r \ge 4$ with conductor $5r-2$ and dual $c_{\mathrm{eff}}(2G^{-1}) = \frac{7r-4}{5r-2} = c_{\mathrm{eff}}(M(2,5)\otimes M(5,5r-2))$, recovering \textbf{all of Tower V} ($8/3, 84/23, 65/14, 62/11, 126/19, 328/43$).
+\item $k \ge 3$: modularity breaks sharply into non-rational hyperbolic cones across all tested ranks $r = 5 \dots 8$.
+\end{itemize}
+In addition, $D_6$ admits an irreducible pure $6$-root cone ($\mathrm{diag}(G) = (2^6)$, zero antipodal pairs, zero $\mathcal{F}$-fusions) hitting $c_{\mathrm{eff}}(G) = 56/17$, dual $46/17$ ($|c_1 + c_{\mathrm{eff}}/24| < 4\times 10^{-40}$). Exhaustive $30$-digit checks of all $1$-shear half-integer cones $\tfrac{1}{2}U^\top C_\Lambda U$ on $E_6, E_7, E_8$ and $A_4$--$A_6$ yield zero modular hits (only $A_3=D_3$ hits $22/13$ and $24/11$), confirming that the two-shear dichotomy is uniquely tied to the $D_r$ spinor fork.
+\item \textbf{Exceptional $E_7, E_8$ Mother-Lattice Rigidity ($1.48\times 10^9$ cones):} Every prime $p \ge 17$ modular cone found on $E_7$ ($56/17$, $80/19$) and $E_8$ ($56/17$, pure $8$-root basis!) is an exact Cao--Wang antipodal lift ($\mathrm{Row}_a + \mathrm{Row}_b = e_a + e_b$, $z_a + z_b = 1$) of a lower-rank fractional core: $E_7 \to 80/19$ ($\det = 2$) un-lifts to a rank-$5$ $\det = 2$ core of dual $c_{\mathrm{eff}} = 34/19$ (matching $A_{42/19}^{-1}$), while $E_8 \to 56/17$ ($\det = 1$) un-lifts to a $3$-fold symmetric rank-$6$ $\det = 2$ core ($39/17$). Meanwhile, the non-antipodal $1$-step $E_8$ shear $v_4 \mapsto v_4 + v_8$ ($83/14$, $|c_1+c_{\mathrm{eff}}/24|=0.0$) de-fuses three consecutive dual $\mathcal{F}$-steps ($\det = 1 \to \tfrac{1}{2} \to \tfrac{1}{4} \to \tfrac{1}{8}$) to a rank-$5$ half-integer core.
+\end{enumerate}
+\end{theorem}
+
+\subsection{All-Rank Unequal-Step Perturbative Duality (Langlands Duals) and Rank-5 VOA Atlas}
+
+Wang~\cite{Wang2026} disproved Zagier's triple-level duality $(A,B,C) \leftrightarrow (A^{-1}, A^{-1}B, \tfrac{1}{2}B^\top A^{-1}B - \tfrac{r}{24} - C)$ in rank $4$, raising the question of when primal and dual modularity coincide. Generalizing the all-rank partial-pivot vertical Gaussian integral transform (\texttt{papers/nahm\_transport}) and Hakimoglu-Brown's rank-$2$ unequal-step lemma to arbitrary rank $r$ and arbitrary positive Pochhammer steps $\mathbf{d}=(d_1,\dots,d_r)$ ($D_s := \mathrm{diag}(d_1,\dots,d_r)$, denominators $\prod_i (q^{d_i};q^{d_i})_{n_i}$), rescaling $w_i = y_i/d_i$ in the $q^{d_i}$-binomial Gaussian transform yields exact all-order identities for \emph{every} positive-definite $A$ and shift $B$ (even non-modular): under full inversion $I_{\mathbf{d}}:(A,B,\mathbf{d},x)\mapsto (D_s A^{-1} D_s,\, D_s A^{-1}B,\, \mathbf{d},\, 1-x)$,
+\begin{equation}
+c_1(A,B,\mathbf{d}) + c_1(A^I, B^I, \mathbf{d}) - \tfrac{1}{2}B^\top A^{-1}B = -\tfrac{1}{24}\sum_{i=1}^r d_i, \;\;
+c_k(A^I, B^I, \mathbf{d}) = (-1)^k c_k(A, B, \mathbf{d})\;\; (k \ge 2),
+\end{equation}
+while every partial pivot on $P\subset\{1,\dots,r\}$ satisfies $c_k' = c_k$ ($k\ge 2$) and $c_1 - c_1' = \tfrac{1}{2}f^\top a^{-1} f - \tfrac{1}{24}\sum_{i\in P} d_i$ (verified to $10^{-16}$ across ranks $3,4$ with $B_3$, $F_4$, and arbitrary rational steps). Strikingly, on symmetrizable non-simply-laced Cartan matrices $A = D_s C_{\mathrm{nsl}}$ ($B_n, C_n, F_4, G_2$), $A^I = D_s A^{-1} D_s = C_{\mathrm{nsl}}^{\vee -1} D_s$ implements exact \textbf{Langlands duality} ($B_n \leftrightarrow C_n$, with $F_4, G_2$ self-dual). Consequently, \textbf{no perturbative $\tau \to 0$ sieve ($c_2 = 0$) can detect a Zagier duality counterexample}: any duality failure must be strictly non-perturbative (mixed-weight cusp/false-theta contamination or a Stokes obstruction at another rational cusp $\tau = p/q \neq 0$). Every single one of our $14$ rank-$4$ and rank-$5$ flagships passes both primal and dual $B = 0$ tests to $10^{-36}$, and $A_{60/31}$ exhibits pure weight-$0$ modularity on both sides via the CM duality $\mathbb{Q}(\sqrt{-31}) \leftrightarrow \mathbb{Q}(\sqrt{-62})$.
+
+Finally, using the exact $1$-loop quadratic shift law $c_1(A,b) = c_0 + L^\top b + \tfrac{1}{2}b^\top M b$ ($M = H_A(y^*)^{-1}$), scanning all $3{,}125$ half-integer shifts in $[-1,1]^5$ reveals that each flagship rank-$5$ matrix possesses \textbf{exactly $6$ companion shifts} in $[-1,1]^5$ (rational conformal weights verified to $10^{-50}$), matching explicit $W_N$ and minimal-model VOA effective central charges (Table~\ref{tab:voa5})—providing concrete new candidates for non-unitary $3$D $\mathcal{N}=4$ rank-$0$ SCFTs beyond the tridiagonal $SM(P,Q)$ atlas of~\cite{BaekGang,BaekKang2026}.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccll}
+\toprule
+Matrix & $c_{\mathrm{eff}}$ & Dual & Exact conformal weights $h(b)\bmod 1$ ($6$ shifts in $[-1,1]^5$) & VOA $c_{\mathrm{eff}}$ Match \\
+\midrule
+$A_{52/17}$ & $52/17$ & $33/17$ & $0,\; \tfrac{3}{34},\; \tfrac{2}{17},\; \tfrac{5}{34},\; \tfrac{13}{68},\; \tfrac{7}{34}$ & Dual $W_3(17,24)$ \\
+$A_{53/23}$ & $53/23$ & $62/23$ & $0,\; \tfrac{3}{46},\; \tfrac{2}{23},\; \tfrac{17}{92},\; \tfrac{9}{46},\; \tfrac{37}{92}$ & Tower VIII ($5r{-}2$) \\
+$A_{84/23}$ & $84/23$ & $31/23$ & $0,\; \tfrac{1}{23},\; \tfrac{13}{46},\; \tfrac{8}{23},\; \tfrac{19}{46},\; \tfrac{10}{23}$ & Dual $M(2,5){\otimes}M(5,23)$ \\
+$A_{77/29}$ & $77/29$ & $68/29$ & $0,\; \tfrac{5}{116},\; \tfrac{23}{116},\; \tfrac{25}{116},\; \tfrac{51}{116},\; \tfrac{55}{116}$ & Primal $W_4(6,29)$ \\
+$A_{60/31}$ & $60/31$ & $95/31$ & $0,\; \tfrac{3}{124},\; \tfrac{23}{124},\; \tfrac{25}{124},\; \tfrac{27}{124},\; \tfrac{53}{124}$ & Primal $W_3(12,31)$ / CM \\
+$A_{83/31}$ & $83/31$ & $72/31$ & $0,\; \tfrac{5}{124},\; \tfrac{17}{62},\; \tfrac{10}{31},\; \tfrac{43}{124},\; \tfrac{63}{124}$ & $W_4(6,31)$ / $M(2,5){\otimes}W_3(10,31)$ \\
+\bottomrule
+\end{tabular}
+\caption{Rank-$5$ companion shift conformal weights ($50$-digit exact) and VOA effective central charge identifications.}
+\label{tab:voa5}
+\end{table}
+
+\paragraph{Machine-checked Lean~4.37.0 formal certification.}
+All core algebraic identities underlying Theorems~\ref{thm:cv}, \ref{thm:allrank_cm}, \ref{thm:w32}, \ref{thm:cycle_kill}, and \ref{thm:e8_12sector}, Corollary~\ref{cor:106}, the $M_{a,b}^{++}$ $\mathrm{SL}(2,\mathbb{Z})$ shear symmetry and discriminant law, the $D_5$ two-shear isometry $U^\top C_{D_5}U = 2A_{84/23}$, the unimodular inverse $G G^{-1} = I_8$ and $12$-sector Weil $T$-balance of $E_8(110/23)$, exact $B_3\leftrightarrow C_3$ Langlands unequal-step duality, cyclic $3$-star/$4$-cycle obstruction identities, and the mod-$2$ conjugation parity and divisibility-by-$4$ law of~\eqref{eq:cd5_newform} are formally certified in the zero-Mathlib Lean~4.37.0 companion file \texttt{lean/SporadicNahmCore1640.lean} ($19$ theorems, zero \texttt{sorry}, zero custom axioms, independently checked via \texttt{leanchecker --fresh}).
+
+\begin{thebibliography}{16}
+\bibitem{Schur1917} I.~Schur, \emph{Ein Beitrag zur additiven Zahlentheorie und zur Theorie der Kettenbr\"uche}, Sitzungsber.\ Preuss.\ Akad.\ Wiss.\ Phys.-Math.\ Kl.\ (1917), 302--321.
+\bibitem{Zagier2007} D.~Zagier, \emph{The dilogarithm function}, in Frontiers in Number Theory, Physics, and Geometry II, Springer (2007), 3--65.
+\bibitem{DimofteGaroufalidis2013} T.~Dimofte and S.~Garoufalidis, \emph{The quantum content of the gluing equations}, Geom.\ Topol.\ \textbf{17} (2013), 1253--1315.
+\bibitem{CalegariGaroufalidisZagier2023} F.~Calegari, S.~Garoufalidis, and D.~Zagier, \emph{Bloch groups, algebraic $K$-theory, units, and Nahm's conjecture}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (2023).
+\bibitem{Mizuno2023} Y.~Mizuno, \emph{Remarks on Nahm sums for symmetrizable matrices}, arXiv:2306.10326 (2023).
+\bibitem{Wang2024} L.~Wang, \emph{New proofs of some double sum Rogers--Ramanujan type identities}, Ramanujan J.\ (2024).
+\bibitem{CaoWang2024} Z.~Cao and L.~Wang, \emph{Multi-sum Rogers--Ramanujan type identities}, arXiv:2412.15767 (2024).
+\bibitem{ShiWang2025} L.~Shi and L.~Wang, \emph{The tadpole conjecture for Nahm sums of ranks $4$ and $5$}, arXiv:2504.17737 (2025).
+\bibitem{CaoWang2025} Z.~Cao and L.~Wang, \emph{Some new modular rank four Nahm sums as lift-dual of rank three examples}, arXiv:2508.12468 (2025).
+\bibitem{Wang2026} L.~Wang, \emph{Counterexamples to some duality principles of modular Nahm sums}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{154}(6) (2026), 2383--2396 (arXiv:2411.09701).
+\bibitem{BaekGang} S.~Baek and D.~Gang, \emph{Non-unitary TQFTs from 3D $\mathcal{N}=4$ rank $0$ SCFTs and tridiagonal Nahm sums}, JHEP (2024).
+\bibitem{BaekKang2026} S.~Baek and M.~Kang, \emph{Non-hyperbolic Seifert $3$-manifolds and $W_N$ minimal-model Nahm sums}, JHEP \textbf{03} (2026), 066.
+\bibitem{CaoWang2026} Z.~Cao and L.~Wang, \emph{Modified rank-$3$ and rank-$4$ modular Nahm families}, arXiv:2606.13590 (2026).
+\bibitem{ShiWang2026} L.~Shi and L.~Wang, \emph{Modularity of duals to Zagier's rank-$3$ Nahm sums}, arXiv:2607.23257 (2026).
+\bibitem{HakimogluBrown}\raggedright C.~Hakimoglu-Brown, \emph{Tridiagonal Nahm sums at orders $6r-7$ and $6r-5$}, hexagon:2612.02633v1 (December 2026).
+\bibitem{Milas2026} A.~Milas, \emph{Nahm sums and principal subspaces}, arXiv:2612.22160 (December 2026).
+\end{thebibliography}
+
+\end{document}

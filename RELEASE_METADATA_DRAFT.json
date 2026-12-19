@@ -1,0 +1,25 @@
+{
+  "status": "HOLD_PENDING_USER_APPROVAL",
+  "title": "Fusion, Euler Collapse, Root-Cone Orthants, CM Class-Group Multiplets, and Weight-2 Nahm Sums (An Interval-Certified Rank-4 Classification and an 18.4-Billion-Matrix Rank-5-8 Census)",
+  "creators": [
+    {
+      "name": "Helminen, Jouni"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "arxiv_primary_category": "math.NT",
+  "arxiv_cross_lists": ["math.QA", "math.CO", "hep-th"],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Nahm conjecture",
+    "q-series",
+    "modular forms",
+    "complex multiplication",
+    "Rogers dilogarithm",
+    "Bloch group",
+    "root lattices",
+    "Lean 4"
+  ],
+  "notes": "Companion zero-Mathlib Lean 4.37.0 certificate (16 theorems, leanchecker --fresh verified) and exact FLINT/mpmath verification suite included. Companion audits and proofs in repository commits f2d08021, 281cbbeb, dbfd2d13."
+}
